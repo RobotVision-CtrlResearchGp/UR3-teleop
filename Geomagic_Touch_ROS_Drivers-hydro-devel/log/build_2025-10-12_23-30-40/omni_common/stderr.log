@@ -1,0 +1,1 @@
+/usr/bin/ld: warning: libncurses.so.5, needed by /usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib/libHD.so, may conflict with libncurses.so.6

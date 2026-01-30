@@ -1,0 +1,48 @@
+[0.008s] Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common': CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common -- -j32 -l32
+[0.031s] [ 50%] Building CXX object CMakeFiles/omni_state.dir/src/omni_state.cpp.o
+[0.981s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:235:62: warning: 'stdcall' attribute ignored [-Wattributes]
+[0.981s]   235 | HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData)
+[0.981s]       |                                                              ^
+[0.982s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp: In function 'HDCallbackCode omni_state_callback(void*)':
+[0.982s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+[0.982s]   308 |       gimbal_angles[1], gimbal_angles[2] };
+[0.982s]       |                                          ^
+[0.982s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+[0.982s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:307:29: warning: narrowing conversion of '(omni_state->OmniState::joints.hduVector3D<double>::operator[](2) - omni_state->OmniState::joints.hduVector3D<double>::operator[](1))' from 'double' to 'float' [-Wnarrowing]
+[0.982s]   307 |       omni_state->joints[2] - omni_state->joints[1], gimbal_angles[0],
+[0.982s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+[0.982s]   308 |       gimbal_angles[1], gimbal_angles[2] };
+[0.982s]       |                                          ^
+[0.982s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+[0.982s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](2)' from 'double' to 'float' [-Wnarrowing]
+[3.858s] [100%] Linking CXX executable omni_state
+[3.971s] /usr/bin/ld: warning: libncurses.so.5, needed by /usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib/libHD.so, may conflict with libncurses.so.6
+[4.036s] [100%] Built target omni_state
+[4.040s] Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common' returned '0': CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common -- -j32 -l32
+[4.043s] Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common': CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 /usr/bin/cmake --install /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common
+[4.046s] -- Install configuration: ""
+[4.046s] -- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/omni_common/omni_state
+[4.048s] -- Set non-toolchain portion of runtime path of "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/omni_common/omni_state" to ""
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni_state.launch
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/dual_phantom.launch.py
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni.launch
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/dual_phantom.launch
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni_state.launch.py
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni.rviz
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/package_run_dependencies/omni_common
+[4.048s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/parent_prefix_path/omni_common
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/ament_prefix_path.sh
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/ament_prefix_path.dsv
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/path.sh
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/path.dsv
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.bash
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.sh
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.zsh
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.dsv
+[4.049s] -- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.dsv
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/packages/omni_common
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/cmake/omni_commonConfig.cmake
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/cmake/omni_commonConfig-version.cmake
+[4.049s] -- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.xml
+[4.049s] Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common' returned '0': CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 /usr/bin/cmake --install /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common

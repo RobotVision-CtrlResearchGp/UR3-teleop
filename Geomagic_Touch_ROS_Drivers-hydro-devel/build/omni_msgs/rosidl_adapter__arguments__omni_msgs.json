@@ -1,0 +1,8 @@
+{
+  "package_name": "omni_msgs",
+  "non_idl_tuples": [
+    "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_msgs:msg/OmniFeedback.msg",
+    "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_msgs:msg/OmniButtonEvent.msg",
+    "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_msgs:msg/OmniState.msg"
+  ]
+}

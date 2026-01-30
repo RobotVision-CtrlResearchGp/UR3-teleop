@@ -1,0 +1,233 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-c62026f71ff91fdd25b2.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17
+					]
+				},
+				{
+					"build" : "omni_msgs__py",
+					"jsonFile" : "directory-omni_msgs__py-ab5df5ee4d1f5cd0221f.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs/omni_msgs__py",
+					"targetIndexes" : 
+					[
+						4
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1
+					],
+					"name" : "omni_msgs",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_omni_msgs_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_omni_msgs_egg-394318cb056d7202acc3.json",
+					"name" : "ament_cmake_python_build_omni_msgs_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_copy_omni_msgs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_copy_omni_msgs-b7fa4f1c52fbfe92c895.json",
+					"name" : "ament_cmake_python_copy_omni_msgs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs-4f66f229e92dc892877a.json",
+					"name" : "omni_msgs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__cpp-48d6092ea14782a51ddd.json",
+					"name" : "omni_msgs__cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "omni_msgs__py::@f9100d29864829337052",
+					"jsonFile" : "target-omni_msgs__py-c22d8b8032c293f9409a.json",
+					"name" : "omni_msgs__py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_generator_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_generator_c-9d6fa21158448bac0e32.json",
+					"name" : "omni_msgs__rosidl_generator_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_generator_py::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_generator_py-b5ea389e5e19b85c1613.json",
+					"name" : "omni_msgs__rosidl_generator_py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_c-d6cfcdcb6bace1c1ef84.json",
+					"name" : "omni_msgs__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_c__pyext::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_c__pyext-ddf619903ef84627a901.json",
+					"name" : "omni_msgs__rosidl_typesupport_c__pyext",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_cpp-6a6f9ede18c6125a95d6.json",
+					"name" : "omni_msgs__rosidl_typesupport_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_fastrtps_c-9cd9c6cdd43cfc2187b4.json",
+					"name" : "omni_msgs__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_fastrtps_c__pyext::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_fastrtps_c__pyext-4c26e66be666e2f9823f.json",
+					"name" : "omni_msgs__rosidl_typesupport_fastrtps_c__pyext",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_fastrtps_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_fastrtps_cpp-afbb7061367a85cc10ad.json",
+					"name" : "omni_msgs__rosidl_typesupport_fastrtps_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_introspection_c-da00ba2ee8c3f01c06f6.json",
+					"name" : "omni_msgs__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_introspection_c__pyext::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_introspection_c__pyext-0d3411bcc547a58c564b.json",
+					"name" : "omni_msgs__rosidl_typesupport_introspection_c__pyext",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs__rosidl_typesupport_introspection_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs__rosidl_typesupport_introspection_cpp-5bea03621214932c534c.json",
+					"name" : "omni_msgs__rosidl_typesupport_introspection_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "omni_msgs_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-omni_msgs_uninstall-c0d176dce0cc1b9c2ea7.json",
+					"name" : "omni_msgs_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-81a733305a47bbb1e1ae.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs",
+		"source" : "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_msgs"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 8
+	}
+}

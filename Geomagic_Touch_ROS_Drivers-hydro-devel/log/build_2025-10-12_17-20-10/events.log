@@ -1,0 +1,7 @@
+[0.000000] (-) TimerEvent: {}
+[0.000104] (-) JobUnselected: {'identifier': 'omni_description'}
+[0.000128] (-) JobUnselected: {'identifier': 'omni_msgs'}
+[0.000144] (omni_common) JobQueued: {'identifier': 'omni_common', 'dependencies': OrderedDict([('omni_description', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description'), ('omni_msgs', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs')])}
+[0.000163] (omni_common) JobStarted: {'identifier': 'omni_common'}
+[0.004160] (omni_common) JobEnded: {'identifier': 'omni_common', 'rc': 1}
+[0.014378] (-) EventReactorShutdown: {}

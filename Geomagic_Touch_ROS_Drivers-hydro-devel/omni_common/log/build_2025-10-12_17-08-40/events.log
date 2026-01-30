@@ -1,0 +1,77 @@
+[0.000000] (-) TimerEvent: {}
+[0.000108] (omni_common) JobQueued: {'identifier': 'omni_common', 'dependencies': OrderedDict()}
+[0.000131] (omni_common) JobStarted: {'identifier': 'omni_common'}
+[0.004134] (omni_common) JobProgress: {'identifier': 'omni_common', 'progress': 'cmake'}
+[0.086711] (omni_common) Command: {'cmd': ['/usr/bin/cmake', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common', '-DCMAKE_INSTALL_PREFIX=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/install/omni_common'], 'cwd': '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/build/omni_common', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('HTTPS_PROXY', 'http://127.0.0.1:7890/'), ('no_proxy', 'localhost,127.0.0.1/8,::1'), ('LANGUAGE', 'en'), ('USER', 'yjk'), ('LC_TIME', 'en_US.UTF-8'), ('all_proxy', 'socks://127.0.0.1:7890/'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64::/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64'), ('HOME', '/home/yjk'), ('CONDA_SHLVL', '0'), ('OLDPWD', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1/8,::1'), ('OH_SDK_BASE', '/opt/OpenHaptics/Developer/3.4-0'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('OPENAI_API_KEY', 'sk-Yfh7BJ5dsxdMtykAcrQS3q2zY8QQHSenAuTEl6dLFL2H5UsA'), ('GTK_MODULES', 'gail:atk-bridge'), ('LC_MONETARY', 'en_US.UTF-8'), ('SYSTEMD_EXEC_PID', '6296'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('_CE_M', ''), ('IM_CONFIG_PHASE', '1'), ('https_proxy', 'http://127.0.0.1:7890/'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'fcitx'), ('LOGNAME', 'yjk'), ('ALL_PROXY', 'socks://127.0.0.1:7890/'), ('http_proxy', 'http://127.0.0.1:7890/'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'yjk'), ('ANTHROPIC_BASE_URL', 'https://code.ppchat.vip'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('_CE_CONDA', ''), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/mnt/home/Downloads/google-cloud-cli-linux-x86_64/google-cloud-sdk/bin:/opt/ros/humble/bin:/usr/local/cuda-12.1/bin:/home/yjk/anaconda3/condabin:/home/yjk/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/yjk-System-Product-Name:@/tmp/.ICE-unix/2674,unix/yjk-System-Product-Name:/tmp/.ICE-unix/2674'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/ddfffdb6_75cb_4124_b935_4ccba776e520'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':1'), ('MUJOCO_GL', 'egl'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=fcitx'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.119'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/yjk/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('ANTHROPIC_AUTH_TOKEN', 'sk-Qgob5ZFAqMSHyuwsd8u0d0UWfPqZbgj9dNWsAZL1GkBG3409'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('QT_IM_MODULE', 'fcitx'), ('PWD', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/build/omni_common'), ('LC_ALL', 'C'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/yjk/anaconda3/bin/conda'), ('CLUTTER_IM_MODULE', 'fcitx'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7890/'), ('LC_NUMERIC', 'en_US.UTF-8'), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.099761] (-) TimerEvent: {}
+[0.103976] (omni_common) StderrLine: {'line': b'\x1b[0mCMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):\n'}
+[0.104243] (omni_common) StderrLine: {'line': b'  Compatibility with CMake < 3.10 will be removed from a future version of\n'}
+[0.104353] (omni_common) StderrLine: {'line': b'  CMake.\n'}
+[0.104465] (omni_common) StderrLine: {'line': b'\n'}
+[0.104559] (omni_common) StderrLine: {'line': b'  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax\n'}
+[0.104644] (omni_common) StderrLine: {'line': b'  to tell CMake that the project requires at least <min> but has been updated\n'}
+[0.104728] (omni_common) StderrLine: {'line': b'  to work with policies introduced by <max> or earlier.\n'}
+[0.104810] (omni_common) StderrLine: {'line': b'\n'}
+[0.104889] (omni_common) StderrLine: {'line': b'\x1b[0m\n'}
+[0.199880] (-) TimerEvent: {}
+[0.261568] (omni_common) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.299958] (-) TimerEvent: {}
+[0.395231] (omni_common) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.400012] (-) TimerEvent: {}
+[0.406563] (omni_common) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.500152] (-) TimerEvent: {}
+[0.511972] (omni_common) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.524194] (omni_common) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.525124] (omni_common) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.525945] (omni_common) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.552850] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.600238] (-) TimerEvent: {}
+[0.663821] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.676523] (omni_common) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.676858] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.677487] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.695011] (omni_common) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.700319] (-) TimerEvent: {}
+[0.800598] (-) TimerEvent: {}
+[0.816228] (omni_common) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter\n'}
+[0.880100] (omni_common) StdoutLine: {'line': b'-- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[0.900690] (-) TimerEvent: {}
+[0.918517] (omni_common) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.921693] (omni_common) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.927174] (omni_common) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.935751] (omni_common) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.945746] (omni_common) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.974984] (omni_common) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.976742] (omni_common) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[1.000757] (-) TimerEvent: {}
+[1.065227] (omni_common) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")\n'}
+[1.097629] (omni_common) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include\n'}
+[1.100833] (-) TimerEvent: {}
+[1.123412] (omni_common) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[1.132054] (omni_common) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[1.201011] (-) TimerEvent: {}
+[1.223147] (omni_common) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[1.224168] (omni_common) StdoutLine: {'line': b'-- Found Threads: TRUE\n'}
+[1.297274] (omni_common) StdoutLine: {'line': b'-- Found geometry_msgs: 4.9.0 (/opt/ros/humble/share/geometry_msgs/cmake)\n'}
+[1.301131] (-) TimerEvent: {}
+[1.310549] (omni_common) StdoutLine: {'line': b'-- Configuring incomplete, errors occurred!\n'}
+[1.310753] (omni_common) StderrLine: {'line': b'\x1b[31mCMake Error at CMakeLists.txt:12 (find_package):\n'}
+[1.310820] (omni_common) StderrLine: {'line': b'  By not providing "Findomni_msgs.cmake" in CMAKE_MODULE_PATH this project\n'}
+[1.310867] (omni_common) StderrLine: {'line': b'  has asked CMake to find a package configuration file provided by\n'}
+[1.310909] (omni_common) StderrLine: {'line': b'  "omni_msgs", but CMake did not find one.\n'}
+[1.310950] (omni_common) StderrLine: {'line': b'\n'}
+[1.310991] (omni_common) StderrLine: {'line': b'  Could not find a package configuration file provided by "omni_msgs" with\n'}
+[1.311030] (omni_common) StderrLine: {'line': b'  any of the following names:\n'}
+[1.311070] (omni_common) StderrLine: {'line': b'\n'}
+[1.311109] (omni_common) StderrLine: {'line': b'    omni_msgsConfig.cmake\n'}
+[1.311148] (omni_common) StderrLine: {'line': b'    omni_msgs-config.cmake\n'}
+[1.311187] (omni_common) StderrLine: {'line': b'\n'}
+[1.311226] (omni_common) StderrLine: {'line': b'  Add the installation prefix of "omni_msgs" to CMAKE_PREFIX_PATH or set\n'}
+[1.311265] (omni_common) StderrLine: {'line': b'  "omni_msgs_DIR" to a directory containing one of the above files.  If\n'}
+[1.311305] (omni_common) StderrLine: {'line': b'  "omni_msgs" provides a separate development package or SDK, be sure it has\n'}
+[1.311344] (omni_common) StderrLine: {'line': b'  been installed.\n'}
+[1.311383] (omni_common) StderrLine: {'line': b'\n'}
+[1.311428] (omni_common) StderrLine: {'line': b'\x1b[0m\n'}
+[1.316075] (omni_common) CommandEnded: {'returncode': 1}
+[1.326677] (omni_common) JobEnded: {'identifier': 'omni_common', 'rc': 1}
+[1.336896] (-) EventReactorShutdown: {}

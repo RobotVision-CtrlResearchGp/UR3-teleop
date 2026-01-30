@@ -1,0 +1,40 @@
+[0.005s] Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/build/omni_common': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common -DCMAKE_INSTALL_PREFIX=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/install/omni_common
+[0.011s] [0mCMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+[0.011s]   Compatibility with CMake < 3.10 will be removed from a future version of
+[0.011s]   CMake.
+[0.011s] 
+[0.011s]   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[0.011s]   to tell CMake that the project requires at least <min> but has been updated
+[0.011s]   to work with policies introduced by <max> or earlier.
+[0.011s] 
+[0.011s] [0m
+[0.014s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.146s] -- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)
+[0.160s] -- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.161s] -- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.164s] -- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.168s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.174s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.190s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.191s] -- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.259s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.292s] -- Found geometry_msgs: 4.9.0 (/opt/ros/humble/share/geometry_msgs/cmake)
+[0.304s] [31mCMake Error at CMakeLists.txt:12 (find_package):
+[0.304s]   By not providing "Findomni_msgs.cmake" in CMAKE_MODULE_PATH this project
+[0.304s]   has asked CMake to find a package configuration file provided by
+[0.304s]   "omni_msgs", but CMake did not find one.
+[0.304s] 
+[0.304s]   Could not find a package configuration file provided by "omni_msgs" with
+[0.304s]   any of the following names:
+[0.304s] 
+[0.304s]     omni_msgsConfig.cmake
+[0.304s]     omni_msgs-config.cmake
+[0.304s] 
+[0.304s]   Add the installation prefix of "omni_msgs" to CMAKE_PREFIX_PATH or set
+[0.304s]   "omni_msgs_DIR" to a directory containing one of the above files.  If
+[0.304s]   "omni_msgs" provides a separate development package or SDK, be sure it has
+[0.304s]   been installed.
+[0.304s] 
+[0.304s] [0m
+[0.304s] -- Configuring incomplete, errors occurred!
+[0.307s] Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/build/omni_common' returned '1': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common -DCMAKE_INSTALL_PREFIX=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/install/omni_common

@@ -1,0 +1,23 @@
+# Core dependencies for UR_Robot.py and teleop_unified.py
+numpy>=1.20.0
+pyrealsense2>=2.50.0
+opencv-python>=4.5.0
+Pillow>=9.0.0
+
+# ROS2 dependencies (install via apt, not pip)
+# sudo apt install ros-<distro>-rclpy ros-<distro>-sensor-msgs
+
+# Optional: For camera support
+# pyrealsense2 is required if using RealSense cameras
+
+# Notes:
+# - UR_Robot.py requires: numpy, socket (built-in), struct (built-in), time (built-in), copy (built-in), math (built-in)
+# - UR_Robot.py optionally requires: pyrealsense2 (for Camera), opencv-python (for image processing)
+# - teleop_unified.py requires: rclpy, sensor_msgs (ROS2), numpy, pyrealsense2, opencv-python, Pillow
+# - teleop_unified.py also uses: time, os, datetime, threading, queue, argparse, sys, select, termios, tty (all built-in)
+
+# Installation instructions:
+# 1. Install ROS2 first: https://docs.ros.org/en/humble/Installation.html
+# 2. Install Python dependencies: pip install -r requirements.txt
+# 3. For RealSense camera support, you may also need librealsense2:
+#    sudo apt install librealsense2-dkms librealsense2-utils

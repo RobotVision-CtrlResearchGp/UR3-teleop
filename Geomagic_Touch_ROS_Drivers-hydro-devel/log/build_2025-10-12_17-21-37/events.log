@@ -1,0 +1,131 @@
+[0.000000] (-) TimerEvent: {}
+[0.000106] (-) JobUnselected: {'identifier': 'omni_description'}
+[0.000144] (-) JobUnselected: {'identifier': 'omni_msgs'}
+[0.000160] (omni_common) JobQueued: {'identifier': 'omni_common', 'dependencies': OrderedDict([('omni_description', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description'), ('omni_msgs', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs')])}
+[0.000179] (omni_common) JobStarted: {'identifier': 'omni_common'}
+[0.006121] (omni_common) JobProgress: {'identifier': 'omni_common', 'progress': 'cmake'}
+[0.006492] (omni_common) Command: {'cmd': ['/usr/bin/cmake', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common', '-DCMAKE_INSTALL_PREFIX=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common'], 'cwd': '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('HTTPS_PROXY', 'http://127.0.0.1:7890/'), ('no_proxy', 'localhost,127.0.0.1/8,::1'), ('LANGUAGE', 'en'), ('USER', 'yjk'), ('LC_TIME', 'en_US.UTF-8'), ('all_proxy', 'socks://127.0.0.1:7890/'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64'), ('HOME', '/home/yjk'), ('CONDA_SHLVL', '0'), ('OLDPWD', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1/8,::1'), ('OH_SDK_BASE', '/opt/OpenHaptics/Developer/3.4-0'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('OPENAI_API_KEY', 'sk-Yfh7BJ5dsxdMtykAcrQS3q2zY8QQHSenAuTEl6dLFL2H5UsA'), ('GTK_MODULES', 'gail:atk-bridge'), ('LC_MONETARY', 'en_US.UTF-8'), ('SYSTEMD_EXEC_PID', '6296'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('_CE_M', ''), ('IM_CONFIG_PHASE', '1'), ('https_proxy', 'http://127.0.0.1:7890/'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'fcitx'), ('LOGNAME', 'yjk'), ('ALL_PROXY', 'socks://127.0.0.1:7890/'), ('http_proxy', 'http://127.0.0.1:7890/'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'yjk'), ('ANTHROPIC_BASE_URL', 'https://code.ppchat.vip'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('_CE_CONDA', ''), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/mnt/home/Downloads/google-cloud-cli-linux-x86_64/google-cloud-sdk/bin:/opt/ros/humble/bin:/usr/local/cuda-12.1/bin:/home/yjk/anaconda3/condabin:/home/yjk/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/yjk-System-Product-Name:@/tmp/.ICE-unix/2674,unix/yjk-System-Product-Name:/tmp/.ICE-unix/2674'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/16c7c4c0_5c15_47f0_b878_b517d6d79584'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':1'), ('MUJOCO_GL', 'egl'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=fcitx'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.119'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/yjk/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('ANTHROPIC_AUTH_TOKEN', 'sk-Qgob5ZFAqMSHyuwsd8u0d0UWfPqZbgj9dNWsAZL1GkBG3409'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('QT_IM_MODULE', 'fcitx'), ('PWD', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common'), ('LC_ALL', 'C'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/yjk/anaconda3/bin/conda'), ('CLUTTER_IM_MODULE', 'fcitx'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7890/'), ('LC_NUMERIC', 'en_US.UTF-8'), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble')]), 'shell': False}
+[0.012480] (omni_common) StderrLine: {'line': b'\x1b[0mCMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):\n'}
+[0.012584] (omni_common) StderrLine: {'line': b'  Compatibility with CMake < 3.10 will be removed from a future version of\n'}
+[0.012631] (omni_common) StderrLine: {'line': b'  CMake.\n'}
+[0.012674] (omni_common) StderrLine: {'line': b'\n'}
+[0.012717] (omni_common) StderrLine: {'line': b'  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax\n'}
+[0.012759] (omni_common) StderrLine: {'line': b'  to tell CMake that the project requires at least <min> but has been updated\n'}
+[0.012801] (omni_common) StderrLine: {'line': b'  to work with policies introduced by <max> or earlier.\n'}
+[0.012841] (omni_common) StderrLine: {'line': b'\n'}
+[0.012882] (omni_common) StderrLine: {'line': b'\x1b[0m\n'}
+[0.050955] (omni_common) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.099814] (-) TimerEvent: {}
+[0.129208] (omni_common) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.145905] (omni_common) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.199982] (-) TimerEvent: {}
+[0.240748] (omni_common) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.259755] (omni_common) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.260137] (omni_common) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.260906] (omni_common) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.285778] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.300190] (-) TimerEvent: {}
+[0.396158] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.400385] (-) TimerEvent: {}
+[0.408159] (omni_common) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.408400] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.408790] (omni_common) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.416247] (omni_common) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.500602] (-) TimerEvent: {}
+[0.525815] (omni_common) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter\n'}
+[0.572015] (omni_common) StdoutLine: {'line': b'-- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[0.592461] (omni_common) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.594802] (omni_common) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.598805] (omni_common) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.600675] (-) TimerEvent: {}
+[0.604762] (omni_common) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.612527] (omni_common) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.635171] (omni_common) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.636453] (omni_common) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.696985] (omni_common) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")\n'}
+[0.700759] (-) TimerEvent: {}
+[0.719915] (omni_common) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include\n'}
+[0.760169] (omni_common) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[0.773177] (omni_common) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[0.800950] (-) TimerEvent: {}
+[0.887038] (omni_common) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[0.887908] (omni_common) StdoutLine: {'line': b'-- Found Threads: TRUE\n'}
+[0.901150] (-) TimerEvent: {}
+[0.933200] (omni_common) StdoutLine: {'line': b'-- Found geometry_msgs: 4.9.0 (/opt/ros/humble/share/geometry_msgs/cmake)\n'}
+[0.940473] (omni_common) StdoutLine: {'line': b'-- Found omni_msgs: 0.2.0 (/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/share/omni_msgs/cmake)\n'}
+[0.970875] (omni_common) StdoutLine: {'line': b'-- Found tf2_ros: 0.25.15 (/opt/ros/humble/share/tf2_ros/cmake)\n'}
+[1.001328] (-) TimerEvent: {}
+[1.058509] (omni_common) StdoutLine: {'line': b'-- Found Bullet: /usr/lib/x86_64-linux-gnu/libBulletDynamics.so\n'}
+[1.087363] (omni_common) StdoutLine: {'line': b'-- Configuring done (1.1s)\n'}
+[1.096827] (omni_common) StdoutLine: {'line': b'-- Generating done (0.0s)\n'}
+[1.097977] (omni_common) StdoutLine: {'line': b'-- Build files have been written to: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common\n'}
+[1.101540] (-) TimerEvent: {}
+[1.102704] (omni_common) CommandEnded: {'returncode': 0}
+[1.103002] (omni_common) JobProgress: {'identifier': 'omni_common', 'progress': 'build'}
+[1.103875] (omni_common) Command: {'cmd': ['/usr/bin/cmake', '--build', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common', '--', '-j32', '-l32'], 'cwd': '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('HTTPS_PROXY', 'http://127.0.0.1:7890/'), ('no_proxy', 'localhost,127.0.0.1/8,::1'), ('LANGUAGE', 'en'), ('USER', 'yjk'), ('LC_TIME', 'en_US.UTF-8'), ('all_proxy', 'socks://127.0.0.1:7890/'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64'), ('HOME', '/home/yjk'), ('CONDA_SHLVL', '0'), ('OLDPWD', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1/8,::1'), ('OH_SDK_BASE', '/opt/OpenHaptics/Developer/3.4-0'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('OPENAI_API_KEY', 'sk-Yfh7BJ5dsxdMtykAcrQS3q2zY8QQHSenAuTEl6dLFL2H5UsA'), ('GTK_MODULES', 'gail:atk-bridge'), ('LC_MONETARY', 'en_US.UTF-8'), ('SYSTEMD_EXEC_PID', '6296'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('_CE_M', ''), ('IM_CONFIG_PHASE', '1'), ('https_proxy', 'http://127.0.0.1:7890/'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'fcitx'), ('LOGNAME', 'yjk'), ('ALL_PROXY', 'socks://127.0.0.1:7890/'), ('http_proxy', 'http://127.0.0.1:7890/'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'yjk'), ('ANTHROPIC_BASE_URL', 'https://code.ppchat.vip'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('_CE_CONDA', ''), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/mnt/home/Downloads/google-cloud-cli-linux-x86_64/google-cloud-sdk/bin:/opt/ros/humble/bin:/usr/local/cuda-12.1/bin:/home/yjk/anaconda3/condabin:/home/yjk/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/yjk-System-Product-Name:@/tmp/.ICE-unix/2674,unix/yjk-System-Product-Name:/tmp/.ICE-unix/2674'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/16c7c4c0_5c15_47f0_b878_b517d6d79584'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':1'), ('MUJOCO_GL', 'egl'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=fcitx'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.119'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/yjk/anaconda3/bin/python'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('ANTHROPIC_AUTH_TOKEN', 'sk-Qgob5ZFAqMSHyuwsd8u0d0UWfPqZbgj9dNWsAZL1GkBG3409'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('QT_IM_MODULE', 'fcitx'), ('PWD', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common'), ('LC_ALL', 'C'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('CONDA_EXE', '/home/yjk/anaconda3/bin/conda'), ('CLUTTER_IM_MODULE', 'fcitx'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7890/'), ('LC_NUMERIC', 'en_US.UTF-8'), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble')]), 'shell': False}
+[1.139443] (omni_common) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/omni_state.dir/src/omni_state.cpp.o\x1b[0m\n'}
+[1.201696] (-) TimerEvent: {}
+[1.302015] (-) TimerEvent: {}
+[1.402351] (-) TimerEvent: {}
+[1.502591] (-) TimerEvent: {}
+[1.602934] (-) TimerEvent: {}
+[1.703277] (-) TimerEvent: {}
+[1.803650] (-) TimerEvent: {}
+[1.903992] (-) TimerEvent: {}
+[2.004338] (-) TimerEvent: {}
+[2.104691] (-) TimerEvent: {}
+[2.205042] (-) TimerEvent: {}
+[2.206654] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:235:62:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[K'\x1b[01m\x1b[Kstdcall\x1b[m\x1b[K' attribute ignored [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wattributes\x07-Wattributes\x1b]8;;\x07\x1b[m\x1b[K]\n"}
+[2.206788] (omni_common) StderrLine: {'line': b'  235 | HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData\x1b[01;35m\x1b[K)\x1b[m\x1b[K\n'}
+[2.206834] (omni_common) StderrLine: {'line': b'      |                                                              \x1b[01;35m\x1b[K^\x1b[m\x1b[K\n'}
+[2.207999] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:\x1b[m\x1b[K In function '\x1b[01m\x1b[KHDCallbackCode omni_state_callback(void*)\x1b[m\x1b[K':\n"}
+[2.208120] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Knarrowing conversion of '\x1b[01m\x1b[Komni_state->OmniState::joints.hduVector3D<double>::operator[](0)\x1b[m\x1b[K' from '\x1b[01m\x1b[Kdouble\x1b[m\x1b[K' to '\x1b[01m\x1b[Kfloat\x1b[m\x1b[K' [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing\x07-Wnarrowing\x1b]8;;\x07\x1b[m\x1b[K]\n"}
+[2.208170] (omni_common) StderrLine: {'line': b'  308 |       gimbal_angles[1], gimbal_angles[2] \x1b[01;35m\x1b[K}\x1b[m\x1b[K;\n'}
+[2.208223] (omni_common) StderrLine: {'line': b'      |                                          \x1b[01;35m\x1b[K^\x1b[m\x1b[K\n'}
+[2.208264] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Knarrowing conversion of '\x1b[01m\x1b[Komni_state->OmniState::joints.hduVector3D<double>::operator[](1)\x1b[m\x1b[K' from '\x1b[01m\x1b[Kdouble\x1b[m\x1b[K' to '\x1b[01m\x1b[Kfloat\x1b[m\x1b[K' [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing\x07-Wnarrowing\x1b]8;;\x07\x1b[m\x1b[K]\n"}
+[2.208314] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:307:29:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Knarrowing conversion of '\x1b[01m\x1b[K(omni_state->OmniState::joints.hduVector3D<double>::operator[](2) - omni_state->OmniState::joints.hduVector3D<double>::operator[](1))\x1b[m\x1b[K' from '\x1b[01m\x1b[Kdouble\x1b[m\x1b[K' to '\x1b[01m\x1b[Kfloat\x1b[m\x1b[K' [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing\x07-Wnarrowing\x1b]8;;\x07\x1b[m\x1b[K]\n"}
+[2.208357] (omni_common) StderrLine: {'line': b'  307 |       omni_state->joints[2] - omni_state->joints[1], gimbal_angles[0],\n'}
+[2.208397] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Knarrowing conversion of '\x1b[01m\x1b[Kgimbal_angles.hduVector3D<double>::operator[](0)\x1b[m\x1b[K' from '\x1b[01m\x1b[Kdouble\x1b[m\x1b[K' to '\x1b[01m\x1b[Kfloat\x1b[m\x1b[K' [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing\x07-Wnarrowing\x1b]8;;\x07\x1b[m\x1b[K]\n"}
+[2.208451] (omni_common) StderrLine: {'line': b'  308 |       gimbal_angles[1], gimbal_angles[2] \x1b[01;35m\x1b[K}\x1b[m\x1b[K;\n'}
+[2.208492] (omni_common) StderrLine: {'line': b'      |                                          \x1b[01;35m\x1b[K^\x1b[m\x1b[K\n'}
+[2.208531] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Knarrowing conversion of '\x1b[01m\x1b[Kgimbal_angles.hduVector3D<double>::operator[](1)\x1b[m\x1b[K' from '\x1b[01m\x1b[Kdouble\x1b[m\x1b[K' to '\x1b[01m\x1b[Kfloat\x1b[m\x1b[K' [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing\x07-Wnarrowing\x1b]8;;\x07\x1b[m\x1b[K]\n"}
+[2.208572] (omni_common) StderrLine: {'line': b"\x1b[01m\x1b[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Knarrowing conversion of '\x1b[01m\x1b[Kgimbal_angles.hduVector3D<double>::operator[](2)\x1b[m\x1b[K' from '\x1b[01m\x1b[Kdouble\x1b[m\x1b[K' to '\x1b[01m\x1b[Kfloat\x1b[m\x1b[K' [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing\x07-Wnarrowing\x1b]8;;\x07\x1b[m\x1b[K]\n"}
+[2.305243] (-) TimerEvent: {}
+[2.405623] (-) TimerEvent: {}
+[2.505973] (-) TimerEvent: {}
+[2.606331] (-) TimerEvent: {}
+[2.706680] (-) TimerEvent: {}
+[2.807031] (-) TimerEvent: {}
+[2.907392] (-) TimerEvent: {}
+[3.007665] (-) TimerEvent: {}
+[3.107886] (-) TimerEvent: {}
+[3.208073] (-) TimerEvent: {}
+[3.308243] (-) TimerEvent: {}
+[3.408445] (-) TimerEvent: {}
+[3.508590] (-) TimerEvent: {}
+[3.608706] (-) TimerEvent: {}
+[3.708898] (-) TimerEvent: {}
+[3.809137] (-) TimerEvent: {}
+[3.909360] (-) TimerEvent: {}
+[4.009549] (-) TimerEvent: {}
+[4.109725] (-) TimerEvent: {}
+[4.209890] (-) TimerEvent: {}
+[4.310057] (-) TimerEvent: {}
+[4.410241] (-) TimerEvent: {}
+[4.510477] (-) TimerEvent: {}
+[4.610656] (-) TimerEvent: {}
+[4.710830] (-) TimerEvent: {}
+[4.811006] (-) TimerEvent: {}
+[4.911172] (-) TimerEvent: {}
+[5.011380] (-) TimerEvent: {}
+[5.111562] (-) TimerEvent: {}
+[5.141967] (omni_common) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking CXX executable omni_state\x1b[0m\n'}
+[5.181212] (omni_common) StderrLine: {'line': b'/usr/bin/ld: cannot find -lncurses: No such file or directory\n'}
+[5.211626] (-) TimerEvent: {}
+[5.264934] (omni_common) StderrLine: {'line': b'collect2: error: ld returned 1 exit status\n'}
+[5.265699] (omni_common) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/omni_state.dir/build.make:220: omni_state] Error 1\n'}
+[5.265860] (omni_common) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:153: CMakeFiles/omni_state.dir/all] Error 2\n'}
+[5.265999] (omni_common) StderrLine: {'line': b'gmake: *** [Makefile:146: all] Error 2\n'}
+[5.267253] (omni_common) CommandEnded: {'returncode': 2}
+[5.273171] (omni_common) JobEnded: {'identifier': 'omni_common', 'rc': 2}
+[5.283590] (-) EventReactorShutdown: {}

@@ -1,0 +1,30 @@
+[0.007s] Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common': CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common -- -j32 -l32
+[0.031s] [ 50%] Building CXX object CMakeFiles/omni_state.dir/src/omni_state.cpp.o
+[0.959s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:235:62: warning: 'stdcall' attribute ignored [-Wattributes]
+[0.959s]   235 | HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData)
+[0.959s]       |                                                              ^
+[0.960s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp: In function 'HDCallbackCode omni_state_callback(void*)':
+[0.960s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+[0.960s]   308 |       gimbal_angles[1], gimbal_angles[2] };
+[0.960s]       |                                          ^
+[0.960s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+[0.960s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:307:29: warning: narrowing conversion of '(omni_state->OmniState::joints.hduVector3D<double>::operator[](2) - omni_state->OmniState::joints.hduVector3D<double>::operator[](1))' from 'double' to 'float' [-Wnarrowing]
+[0.960s]   307 |       omni_state->joints[2] - omni_state->joints[1], gimbal_angles[0],
+[0.960s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+[0.960s]   308 |       gimbal_angles[1], gimbal_angles[2] };
+[0.960s]       |                                          ^
+[0.960s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+[0.960s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](2)' from 'double' to 'float' [-Wnarrowing]
+[0.964s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp: In function 'void HHD_Auto_Calibration()':
+[0.964s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:348:5: error: 'HDCalibrationStatus' was not declared in this scope; did you mean 'calibrationStyle'?
+[0.964s]   348 |     HDCalibrationStatus status = hdCheckCalibration();
+[0.964s]       |     ^~~~~~~~~~~~~~~~~~~
+[0.964s]       |     calibrationStyle
+[0.966s] /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:351:9: error: 'status' was not declared in this scope; did you mean 'static'?
+[0.966s]   351 |     if (status == HD_CALIBRATION_NEEDS_MANUAL_INPUT) {
+[0.966s]       |         ^~~~~~
+[0.966s]       |         static
+[2.125s] gmake[2]: *** [CMakeFiles/omni_state.dir/build.make:79: CMakeFiles/omni_state.dir/src/omni_state.cpp.o] Error 1
+[2.125s] gmake[1]: *** [CMakeFiles/Makefile2:153: CMakeFiles/omni_state.dir/all] Error 2
+[2.125s] gmake: *** [Makefile:146: all] Error 2
+[2.126s] Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common' returned '2': CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common -- -j32 -l32

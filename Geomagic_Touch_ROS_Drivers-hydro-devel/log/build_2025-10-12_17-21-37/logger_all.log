@@ -1,0 +1,125 @@
+[0.042s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'omni_common']
+[0.042s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=32, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['omni_common'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x78d921f723b0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x78d921f71ea0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x78d921f71ea0>>)
+[0.114s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.114s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.114s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.114s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.114s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.114s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.114s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel'
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.114s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extensions ['ignore', 'ignore_ament_install']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extension 'ignore'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extension 'ignore_ament_install'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extensions ['colcon_pkg']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extension 'colcon_pkg'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extensions ['colcon_meta']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extension 'colcon_meta'
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extensions ['ros']
+[0.119s] Level 1:colcon.colcon_core.package_identification:_identify(omni_common) by extension 'ros'
+[0.121s] DEBUG:colcon.colcon_core.package_identification:Package 'omni_common' with type 'ros.ament_cmake' and name 'omni_common'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extensions ['ignore', 'ignore_ament_install']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extension 'ignore'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extension 'ignore_ament_install'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extensions ['colcon_pkg']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extension 'colcon_pkg'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extensions ['colcon_meta']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extension 'colcon_meta'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extensions ['ros']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_description) by extension 'ros'
+[0.121s] DEBUG:colcon.colcon_core.package_identification:Package 'omni_description' with type 'ros.ament_cmake' and name 'omni_description'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extensions ['ignore', 'ignore_ament_install']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extension 'ignore'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extension 'ignore_ament_install'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extensions ['colcon_pkg']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extension 'colcon_pkg'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extensions ['colcon_meta']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extension 'colcon_meta'
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extensions ['ros']
+[0.121s] Level 1:colcon.colcon_core.package_identification:_identify(omni_msgs) by extension 'ros'
+[0.121s] DEBUG:colcon.colcon_core.package_identification:Package 'omni_msgs' with type 'ros.ament_cmake' and name 'omni_msgs'
+[0.121s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.122s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.122s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.122s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.122s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.133s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'omni_description' in 'omni_description'
+[0.133s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'omni_msgs' in 'omni_msgs'
+[0.133s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.133s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.134s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 343 installed packages in /opt/ros/humble
+[0.135s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'cmake_args' from command line to 'None'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'cmake_target' from command line to 'None'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'cmake_clean_cache' from command line to 'False'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'cmake_clean_first' from command line to 'False'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'cmake_force_configure' from command line to 'False'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'ament_cmake_args' from command line to 'None'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'catkin_cmake_args' from command line to 'None'
+[0.151s] Level 5:colcon.colcon_core.verb:set package 'omni_common' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.151s] DEBUG:colcon.colcon_core.verb:Building package 'omni_common' with the following arguments: {'ament_cmake_args': None, 'build_base': '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common', 'merge_install': False, 'path': '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common', 'symlink_install': False, 'test_result_base': None}
+[0.151s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.152s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.152s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common' with build type 'ament_cmake'
+[0.152s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common'
+[0.153s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.153s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.153s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.160s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common': AMENT_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 PYTHONPATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common -DCMAKE_INSTALL_PREFIX=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common
+[1.255s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common' returned '0': AMENT_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 PYTHONPATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common -DCMAKE_INSTALL_PREFIX=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common
+[1.256s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common': AMENT_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 PYTHONPATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common -- -j32 -l32
+[5.419s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common' returned '2': AMENT_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs:/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_description:/opt/ros/humble LD_LIBRARY_PATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/lib:/home/yjk/anaconda3/envs/temp3/lib/python3.9/site-packages/nvidia/nvjitlink/lib:/usr/local/cuda-12.1/lib64:/home/yjk/.mujoco/mujoco210/bin:/usr/lib/nvidia:/usr/local/cuda/lib64 PYTHONPATH=/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_common -- -j32 -l32
+[5.420s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(omni_common)
+[5.421s] Level 1:colcon.colcon_core.environment:checking '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common' for CMake module files
+[5.422s] Level 1:colcon.colcon_core.environment:checking '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common' for CMake config files
+[5.422s] Level 1:colcon.colcon_core.environment:checking '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/bin'
+[5.422s] Level 1:colcon.colcon_core.environment:checking '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/pkgconfig/omni_common.pc'
+[5.422s] Level 1:colcon.colcon_core.environment:checking '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/python3.10/site-packages'
+[5.422s] Level 1:colcon.colcon_core.environment:checking '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/bin'
+[5.422s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.ps1'
+[5.423s] INFO:colcon.colcon_core.shell:Creating package descriptor '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.dsv'
+[5.423s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.sh'
+[5.424s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.bash'
+[5.424s] INFO:colcon.colcon_core.shell:Creating package script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.zsh'
+[5.425s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/colcon-core/packages/omni_common)
+[5.435s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[5.435s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[5.435s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '2'
+[5.435s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[5.438s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[5.438s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[5.439s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[5.447s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[5.448s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/local_setup.ps1'
+[5.448s] INFO:colcon.colcon_core.shell:Creating prefix util module '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/_local_setup_util_ps1.py'
+[5.449s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/setup.ps1'
+[5.450s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/local_setup.sh'
+[5.450s] INFO:colcon.colcon_core.shell:Creating prefix util module '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/_local_setup_util_sh.py'
+[5.451s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/setup.sh'
+[5.452s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/local_setup.bash'
+[5.452s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/setup.bash'
+[5.453s] INFO:colcon.colcon_core.shell:Creating prefix script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/local_setup.zsh'
+[5.453s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/setup.zsh'

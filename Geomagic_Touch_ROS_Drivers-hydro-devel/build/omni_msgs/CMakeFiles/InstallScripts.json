@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs/cmake_install.cmake",
+		"/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs/omni_msgs__py/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

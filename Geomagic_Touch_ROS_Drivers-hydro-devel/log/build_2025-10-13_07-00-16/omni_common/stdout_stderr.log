@@ -1,0 +1,28 @@
+[ 50%] Building CXX object CMakeFiles/omni_state.dir/src/omni_state.cpp.o
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:235:62: warning: 'stdcall' attribute ignored [-Wattributes]
+  235 | HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData)
+      |                                                              ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp: In function 'HDCallbackCode omni_state_callback(void*)':
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+  308 |       gimbal_angles[1], gimbal_angles[2] };
+      |                                          ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:307:29: warning: narrowing conversion of '(omni_state->OmniState::joints.hduVector3D<double>::operator[](2) - omni_state->OmniState::joints.hduVector3D<double>::operator[](1))' from 'double' to 'float' [-Wnarrowing]
+  307 |       omni_state->joints[2] - omni_state->joints[1], gimbal_angles[0],
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+  308 |       gimbal_angles[1], gimbal_angles[2] };
+      |                                          ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](2)' from 'double' to 'float' [-Wnarrowing]
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp: In function 'void HHD_Auto_Calibration()':
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:348:5: error: 'HDCalibrationStatus' was not declared in this scope; did you mean 'calibrationStyle'?
+  348 |     HDCalibrationStatus status = hdCheckCalibration();
+      |     ^~~~~~~~~~~~~~~~~~~
+      |     calibrationStyle
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:351:9: error: 'status' was not declared in this scope; did you mean 'static'?
+  351 |     if (status == HD_CALIBRATION_NEEDS_MANUAL_INPUT) {
+      |         ^~~~~~
+      |         static
+gmake[2]: *** [CMakeFiles/omni_state.dir/build.make:79: CMakeFiles/omni_state.dir/src/omni_state.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:153: CMakeFiles/omni_state.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

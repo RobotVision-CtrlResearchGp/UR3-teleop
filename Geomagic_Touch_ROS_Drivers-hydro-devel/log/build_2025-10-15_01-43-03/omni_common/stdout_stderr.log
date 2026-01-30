@@ -1,0 +1,44 @@
+[ 50%] Building CXX object CMakeFiles/omni_state.dir/src/omni_state.cpp.o
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:241:62: warning: 'stdcall' attribute ignored [-Wattributes]
+  241 | HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData)
+      |                                                              ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp: In function 'HDCallbackCode omni_state_callback(void*)':
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:314:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+  314 |       gimbal_angles[1], gimbal_angles[2] };
+      |                                          ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:314:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:313:29: warning: narrowing conversion of '(omni_state->OmniState::joints.hduVector3D<double>::operator[](2) - omni_state->OmniState::joints.hduVector3D<double>::operator[](1))' from 'double' to 'float' [-Wnarrowing]
+  313 |       omni_state->joints[2] - omni_state->joints[1], gimbal_angles[0],
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:314:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+  314 |       gimbal_angles[1], gimbal_angles[2] };
+      |                                          ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:314:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:314:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](2)' from 'double' to 'float' [-Wnarrowing]
+[100%] Linking CXX executable omni_state
+/usr/bin/ld: warning: libncurses.so.5, needed by /usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib/libHD.so, may conflict with libncurses.so.6
+[100%] Built target omni_state
+-- Install configuration: ""
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/omni_common/omni_state
+-- Set non-toolchain portion of runtime path of "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/omni_common/omni_state" to ""
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni_state.launch
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/dual_phantom.launch.py
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni.launch
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/dual_phantom.launch
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni_state.launch.py
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni.rviz
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/package_run_dependencies/omni_common
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/parent_prefix_path/omni_common
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/ament_prefix_path.sh
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/ament_prefix_path.dsv
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/path.sh
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/path.dsv
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.bash
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.sh
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.zsh
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.dsv
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.dsv
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/packages/omni_common
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/cmake/omni_commonConfig.cmake
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/cmake/omni_commonConfig-version.cmake
+-- Up-to-date: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.xml

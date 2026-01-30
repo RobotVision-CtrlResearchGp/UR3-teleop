@@ -1,0 +1,27 @@
+[ 50%] Linking CXX executable omni_state
+[100%] Built target omni_state
+-- Install configuration: ""
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/omni_common/omni_state
+-- Set non-toolchain portion of runtime path of "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/lib/omni_common/omni_state" to ""
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni_state.launch
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/dual_phantom.launch.py
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni.launch
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/dual_phantom.launch
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni_state.launch.py
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/launch/omni.rviz
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/package_run_dependencies/omni_common
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/parent_prefix_path/omni_common
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/ament_prefix_path.sh
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/ament_prefix_path.dsv
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/path.sh
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/environment/path.dsv
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.bash
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.sh
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.zsh
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/local_setup.dsv
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.dsv
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/ament_index/resource_index/packages/omni_common
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/cmake/omni_commonConfig.cmake
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/cmake/omni_commonConfig-version.cmake
+-- Installing: /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/install/omni_common/share/omni_common/package.xml

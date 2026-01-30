@@ -1,0 +1,29 @@
+[0mCMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+[0m
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:235:62:[m[K [01;35m[Kwarning: [m[K'[01m[Kstdcall[m[K' attribute ignored [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wattributes-Wattributes]8;;[m[K]
+  235 | HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData[01;35m[K)[m[K
+      |                                                              [01;35m[K^[m[K
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:[m[K In function '[01m[KHDCallbackCode omni_state_callback(void*)[m[K':
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of '[01m[Komni_state->OmniState::joints.hduVector3D<double>::operator[](0)[m[K' from '[01m[Kdouble[m[K' to '[01m[Kfloat[m[K' [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing-Wnarrowing]8;;[m[K]
+  308 |       gimbal_angles[1], gimbal_angles[2] [01;35m[K}[m[K;
+      |                                          [01;35m[K^[m[K
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of '[01m[Komni_state->OmniState::joints.hduVector3D<double>::operator[](1)[m[K' from '[01m[Kdouble[m[K' to '[01m[Kfloat[m[K' [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing-Wnarrowing]8;;[m[K]
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:307:29:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of '[01m[K(omni_state->OmniState::joints.hduVector3D<double>::operator[](2) - omni_state->OmniState::joints.hduVector3D<double>::operator[](1))[m[K' from '[01m[Kdouble[m[K' to '[01m[Kfloat[m[K' [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing-Wnarrowing]8;;[m[K]
+  307 |       omni_state->joints[2] - omni_state->joints[1], gimbal_angles[0],
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of '[01m[Kgimbal_angles.hduVector3D<double>::operator[](0)[m[K' from '[01m[Kdouble[m[K' to '[01m[Kfloat[m[K' [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing-Wnarrowing]8;;[m[K]
+  308 |       gimbal_angles[1], gimbal_angles[2] [01;35m[K}[m[K;
+      |                                          [01;35m[K^[m[K
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of '[01m[Kgimbal_angles.hduVector3D<double>::operator[](1)[m[K' from '[01m[Kdouble[m[K' to '[01m[Kfloat[m[K' [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing-Wnarrowing]8;;[m[K]
+[01m[K/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:308:42:[m[K [01;35m[Kwarning: [m[Knarrowing conversion of '[01m[Kgimbal_angles.hduVector3D<double>::operator[](2)[m[K' from '[01m[Kdouble[m[K' to '[01m[Kfloat[m[K' [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wnarrowing-Wnarrowing]8;;[m[K]
+/usr/bin/ld: cannot find -lncurses: No such file or directory
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/omni_state.dir/build.make:220: omni_state] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:153: CMakeFiles/omni_state.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

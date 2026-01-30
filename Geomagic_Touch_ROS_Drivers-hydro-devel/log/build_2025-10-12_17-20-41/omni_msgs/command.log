@@ -1,0 +1,4 @@
+Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs -- -j32 -l32
+Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs -- -j32 -l32
+Invoking command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs
+Invoked command in '/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs

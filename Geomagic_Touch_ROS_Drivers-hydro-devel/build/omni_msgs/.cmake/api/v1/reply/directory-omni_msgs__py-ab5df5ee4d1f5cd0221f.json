@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "omni_msgs__py",
+		"source" : "/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/build/omni_msgs/omni_msgs__py"
+	}
+}

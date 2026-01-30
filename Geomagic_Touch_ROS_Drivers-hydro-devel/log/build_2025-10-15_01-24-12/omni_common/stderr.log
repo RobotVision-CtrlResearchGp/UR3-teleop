@@ -1,0 +1,16 @@
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:238:62: warning: 'stdcall' attribute ignored [-Wattributes]
+  238 | HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData)
+      |                                                              ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp: In function 'HDCallbackCode omni_state_callback(void*)':
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:311:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+  311 |       gimbal_angles[1], gimbal_angles[2] };
+      |                                          ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:311:42: warning: narrowing conversion of 'omni_state->OmniState::joints.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:310:29: warning: narrowing conversion of '(omni_state->OmniState::joints.hduVector3D<double>::operator[](2) - omni_state->OmniState::joints.hduVector3D<double>::operator[](1))' from 'double' to 'float' [-Wnarrowing]
+  310 |       omni_state->joints[2] - omni_state->joints[1], gimbal_angles[0],
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:311:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](0)' from 'double' to 'float' [-Wnarrowing]
+  311 |       gimbal_angles[1], gimbal_angles[2] };
+      |                                          ^
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:311:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](1)' from 'double' to 'float' [-Wnarrowing]
+/mnt/home/Documents/Geomagic_Touch_ROS_Drivers-hydro-devel/omni_common/src/omni_state.cpp:311:42: warning: narrowing conversion of 'gimbal_angles.hduVector3D<double>::operator[](2)' from 'double' to 'float' [-Wnarrowing]
+/usr/bin/ld: warning: libncurses.so.5, needed by /usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib/libHD.so, may conflict with libncurses.so.6
