@@ -10,7 +10,7 @@ from real.robotiq_gripper import RobotiqGripper
 
 
 class UR_Robot:
-    def __init__(self, tcp_host_ip="192.168.50.100", tcp_port=30003, workspace_limits=None,
+    def __init__(self, tcp_host_ip="192.168.50.100", tcp_port=30002, workspace_limits=None,
                  is_use_robotiq85=True, is_use_camera=True):
         # Init varibles
         if workspace_limits is None:
@@ -65,8 +65,21 @@ class UR_Robot:
                              -(0 / 360.0) * 2 * np.pi, 0.0]
         
         self.cmd_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self.cmd_socket.connect((self.tcp_host_ip, self.tcp_port))
+        self.cmd_socket.connect((self.tcp_host_ip, 30002))
 
+        self.state_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.state_socket.connect((self.tcp_host_ip, 30003))
+        self._state_buffer = b''
+        # Drain initial data so the TCP receive buffer doesn't fill up
+        # and cause the robot to stop streaming
+        time.sleep(0.1)  # Let some data arrive
+        self.state_socket.setblocking(False)
+        try:
+            while True:
+                self.state_socket.recv(4096)
+        except BlockingIOError:
+            pass
+        self.state_socket.setblocking(True)
         # test
         # self.testRobot()
     # Test for robot controlmove_and_wait_for_pos
@@ -253,13 +266,102 @@ class UR_Robot:
             #self.cam_pose = np.loadtxt('real/camera_pose.txt', delimiter=' ')
             #self.cam_depth_scale = np.loadtxt('real/camera_depth_scale.txt', delimiter=' ')
 
-    # get robot current state and information
-    def get_state(self):
+    def get_state_backup(self):
+        
         self.tcp_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.tcp_socket.connect((self.tcp_host_ip, self.tcp_port))
         state_data = self.tcp_socket.recv(1500)
         self.tcp_socket.close()
         return state_data
+
+    # get robot current state and information
+    def _recv_at_least(self, sock, n_bytes):
+        """Read from persistent socket until buffer has at least n_bytes."""
+        while len(self._state_buffer) < n_bytes:
+            self.state_socket.settimeout(0.1)  # 100ms timeout
+            chunk = sock.recv(4096)
+            if not chunk:
+                raise ConnectionError("State socket closed")
+            self._state_buffer += chunk
+        result = self._state_buffer[:n_bytes]
+        self._state_buffer = self._state_buffer[n_bytes:]
+        return result
+    
+    # get robot current state and information
+    def get_state(self):
+        # self.tcp_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        # self.tcp_socket.connect((self.tcp_host_ip, self.tcp_port))
+        # state_data = self.tcp_socket.recv(1500)
+        # self.tcp_socket.close()
+        # return state_data
+        """Read the latest complete state packet from persistent socket.
+        Drains all buffered packets and returns only the most recent one,
+        so stale data is automatically skipped.
+        """
+        if not hasattr(self, '_gs_call_count'):
+            self._gs_call_count = 0
+        self._gs_call_count += 1
+        call_id = self._gs_call_count
+
+        print(f"[get_state #{call_id}] START buf_len={len(self._state_buffer)}", flush=True)
+
+        # Read at least one complete packet
+        header = self._recv_at_least(self.state_socket, 4)
+        msg_size = struct.unpack('!i', header)[0]
+        print(f"[get_state #{call_id}] msg_size={msg_size}, reading body ({msg_size-4} bytes)...", flush=True)
+
+        if msg_size < 4 or msg_size > 2000:
+            print(f"[get_state #{call_id}] BAD msg_size={msg_size}, header bytes={header.hex()}", flush=True)
+            # Re-align: discard buffer, read fresh
+            self._state_buffer = b''
+            self.state_socket.setblocking(False)
+            try:
+                while True:
+                    self.state_socket.recv(4096)
+            except BlockingIOError:
+                pass
+            self.state_socket.setblocking(True)
+            # Read fresh header
+            header = self._recv_at_least(self.state_socket, 4)
+            msg_size = struct.unpack('!i', header)[0]
+            print(f"[get_state #{call_id}] after re-align: msg_size={msg_size}", flush=True)
+
+        body = self._recv_at_least(self.state_socket, msg_size - 4)
+        latest = header + body
+        print(f"[get_state #{call_id}] got packet ({len(latest)} bytes)", flush=True)
+
+        # Drain any additional buffered packets, keep only the last
+        self.state_socket.setblocking(False)
+        drained = 0
+        try:
+            while True:
+                chunk = self.state_socket.recv(4096)
+                if not chunk:
+                    break
+                drained += len(chunk)
+                self._state_buffer += chunk
+        except BlockingIOError:
+            pass
+        self.state_socket.setblocking(True)
+        print(f"[get_state #{call_id}] drained {drained} extra bytes, buf_len={len(self._state_buffer)}", flush=True)
+
+        # Parse any complete packets from the buffer, keep the last one
+        pkts_skipped = 0
+        while len(self._state_buffer) >= 4:
+            pkt_size = struct.unpack('!i', self._state_buffer[:4])[0]
+            if pkt_size < 4 or pkt_size > 2000:
+                print(f"[get_state #{call_id}] invalid pkt_size={pkt_size} at drain offset, discarding buf", flush=True)
+                self._state_buffer = b''
+                break
+            if len(self._state_buffer) < pkt_size:
+                break  # Partial packet — keep it for next call
+            latest = self._state_buffer[:pkt_size]
+            self._state_buffer = self._state_buffer[pkt_size:]
+            pkts_skipped += 1
+
+        print(f"[get_state #{call_id}] DONE skipped={pkts_skipped} remaining_buf={len(self._state_buffer)} returning {len(latest)} bytes", flush=True)
+        return latest
+    
     
     # get robot current joint angles and cartesian pose
     def parse_tcp_state_data(self, data, subpasckage):

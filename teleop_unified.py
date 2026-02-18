@@ -61,19 +61,32 @@ class TeleopAndRecordNode(Node):
             else:
                 self.get_logger().info('Running without cameras')
 
+        # Drain state socket before starting callbacks
+        # Data accumulated during setup would fill the TCP buffer and
+        # cause the robot to stop streaming
+        self.robot.state_socket.setblocking(False)
+        try:
+            while True:
+                self.robot.state_socket.recv(4096)
+        except BlockingIOError:
+            pass
+        self.robot.state_socket.setblocking(True)
+        self.robot._state_buffer = b''
+        self.get_logger().info('✓ State socket drained before starting callbacks')
+
         # ROS subscriptions
         self.phantom_sub = self.create_subscription(
             JointState,
             '/phantom/phantom/joint_states',
             self.phantom_callback,
-            10
+            2
         )
 
         self.button_sub = self.create_subscription(
             Joy,
             '/phantom/phantom/button',
             self.button_callback,
-            10
+            2
         )
 
         # State variables
@@ -120,7 +133,7 @@ class TeleopAndRecordNode(Node):
     def setup_robot(self):
         """Initialize UR robot connection and move to home position"""
         tcp_host_ip = '192.168.1.120'
-        tcp_port = 30003
+        tcp_port = 30004
         ws = np.asarray([[0.2, 0.4], [0.3, 0.45], [0.1, 0.15]])
 
         self.get_logger().info(f'Connecting to robot at {tcp_host_ip}:{tcp_port}...')
@@ -404,9 +417,18 @@ class TeleopAndRecordNode(Node):
                     self.get_logger().error(f'Failed to restore terminal in keyboard_monitor: {e}')
 
     def phantom_callback(self, msg):
+
+        now = time.time()
+        if hasattr(self, '_last_cb_time') and now - self._last_cb_time < 0.5:  # 20Hz max
+            return
+        self._last_cb_time = now
+
         """Handle haptic device input and trigger saving"""
         if not self.is_teleop_active or len(msg.position) < 6:
             return
+
+        t0 = time.time()
+        print(f"[CB] START", flush=True)
 
         # Transform haptic to robot joints
         target_joints = [
@@ -417,26 +439,26 @@ class TeleopAndRecordNode(Node):
             msg.position[3] - 4.71,
             -1.0 * msg.position[5]
         ]
+        print(f"[CB] +{time.time()-t0:.4f}s joints computed", flush=True)
 
         # Get current state BEFORE movement
         current_state = self.robot.get_state()
+        print(f"[CB] +{time.time()-t0:.4f}s get_state done, len={len(current_state)}", flush=True)
+
         current_joints = self.robot.parse_tcp_state_data(current_state, 'joint_data')
+        print(f"[CB] +{time.time()-t0:.4f}s parse joint_data done", flush=True)
 
         # Get current pose (translation and rotation)
         current_pose = self.robot.parse_tcp_state_data(current_state, 'tool_data')
-        # current_pose format: [x, y, z, rx, ry, rz]
-        # x,y,z: position in meters
-        # rx,ry,rz: rotation vector (axis-angle representation) in radians
+        print(f"[CB] +{time.time()-t0:.4f}s parse cartesian_info done", flush=True)
 
         # Move robot (blocking)
         start_time = time.time()
         self.robot.move_j_fast(target_joints)
         move_duration = time.time() - start_time
+        print(f"[CB] +{time.time()-t0:.4f}s move_j_fast done ({move_duration:.4f}s)", flush=True)
 
-        # Get target pose after movement (for action)
-        new_state = self.robot.get_state()
-        target_pose = self.robot.parse_tcp_state_data(new_state, 'tool_data')
-
+        target_pose=current_pose
         # Log occasionally
         if not hasattr(self, 'move_count'):
             self.move_count = 0
@@ -470,7 +492,6 @@ class TeleopAndRecordNode(Node):
             self.save_queue.put(save_data)
 
             self.frame_count += 1
-
             # No automatic episode switching - controlled by keyboard now
 
     def capture_camera_images(self):
