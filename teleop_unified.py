@@ -47,9 +47,6 @@ class TeleopAndRecordNode(Node):
         # Setup data directories
         self.setup_data_collection()
 
-        # Initialize robot
-        self.setup_robot()
-
         # Initialize cameras based on argument
         if self.num_cameras > 0 and CAMERA_AVAILABLE:
             self.setup_cameras()
@@ -61,6 +58,8 @@ class TeleopAndRecordNode(Node):
             else:
                 self.get_logger().info('Running without cameras')
 
+        # Initialize robot
+        self.setup_robot()
         # Drain state socket before starting callbacks
         # Data accumulated during setup would fill the TCP buffer and
         # cause the robot to stop streaming
@@ -215,6 +214,7 @@ class TeleopAndRecordNode(Node):
                 self.camera_names.append(f'camera_{i}')
 
             self.cameras_available = True
+            time.sleep(1.0)  # Let cameras initialize
             self.get_logger().info(f'✓ {self.num_cameras} camera(s) initialized successfully')
 
         except Exception as e:
@@ -297,7 +297,7 @@ class TeleopAndRecordNode(Node):
 
                         try:
                             # Move robot to home position
-                            self.robot.move_j(home_position_rad)
+                            self.robot.move_j_fast(home_position_rad)
                             self.get_logger().info('✓ Robot returned to home position')
 
                             # Open gripper fully (position 0 = fully open)
@@ -317,6 +317,7 @@ class TeleopAndRecordNode(Node):
                             self.current_iteration += 1
                             self.frame_count = 0
                             self.create_iteration_directories()
+                            self.robot.reconnect_state_socket()
                             self.is_recording = True
                             self.is_teleop_active = True  # Restart teleoperation
                             self.get_logger().info('=' * 50)
@@ -419,16 +420,13 @@ class TeleopAndRecordNode(Node):
     def phantom_callback(self, msg):
 
         now = time.time()
-        if hasattr(self, '_last_cb_time') and now - self._last_cb_time < 0.5:  # 20Hz max
+        if hasattr(self, '_last_cb_time') and now - self._last_cb_time < 0.35:  # 20Hz max
             return
         self._last_cb_time = now
 
         """Handle haptic device input and trigger saving"""
         if not self.is_teleop_active or len(msg.position) < 6:
             return
-
-        t0 = time.time()
-        print(f"[CB] START", flush=True)
 
         # Transform haptic to robot joints
         target_joints = [
@@ -439,24 +437,16 @@ class TeleopAndRecordNode(Node):
             msg.position[3] - 4.71,
             -1.0 * msg.position[5]
         ]
-        print(f"[CB] +{time.time()-t0:.4f}s joints computed", flush=True)
 
         # Get current state BEFORE movement
         current_state = self.robot.get_state()
-        print(f"[CB] +{time.time()-t0:.4f}s get_state done, len={len(current_state)}", flush=True)
-
         current_joints = self.robot.parse_tcp_state_data(current_state, 'joint_data')
-        print(f"[CB] +{time.time()-t0:.4f}s parse joint_data done", flush=True)
 
         # Get current pose (translation and rotation)
         current_pose = self.robot.parse_tcp_state_data(current_state, 'tool_data')
-        print(f"[CB] +{time.time()-t0:.4f}s parse cartesian_info done", flush=True)
 
-        # Move robot (blocking)
-        start_time = time.time()
+        # Move robot
         self.robot.move_j_fast(target_joints)
-        move_duration = time.time() - start_time
-        print(f"[CB] +{time.time()-t0:.4f}s move_j_fast done ({move_duration:.4f}s)", flush=True)
 
         target_pose=current_pose
         # Log occasionally
@@ -465,7 +455,7 @@ class TeleopAndRecordNode(Node):
         self.move_count += 1
 
         if self.move_count % 10 == 0:
-            self.get_logger().info(f'Move {self.move_count}: {move_duration:.3f}s')
+            self.get_logger().info(f'Move {self.move_count}')
 
         # Queue data for saving (non-blocking)
         if self.is_recording:
@@ -586,7 +576,6 @@ class TeleopAndRecordNode(Node):
         if len(msg.buttons) < 2:
             return
 
-        print(f"msg.buttons={msg.buttons}")
         grey_button = msg.buttons[0]
         white_button = msg.buttons[1]
 

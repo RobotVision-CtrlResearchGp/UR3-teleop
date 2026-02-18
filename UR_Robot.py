@@ -24,7 +24,7 @@ class UR_Robot:
 
         # UR5 robot configuration
         # Default joint/tool speed configuration
-        self.joint_acc = 1.4  # Safe: 1.4   8
+        self.joint_acc = 0.8  # Safe: 1.4   8
         self.joint_vel = 1.05  # Safe: 1.05  3
 
         # Joint tolerance for blocking calls
@@ -82,6 +82,23 @@ class UR_Robot:
         self.state_socket.setblocking(True)
         # test
         # self.testRobot()
+    def reconnect_state_socket(self):
+        try:
+            self.state_socket.close()
+        except Exception:
+            pass
+        self.state_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.state_socket.connect((self.tcp_host_ip, 30003))
+        self._state_buffer = b''
+        time.sleep(0.1)
+        self.state_socket.setblocking(False)
+        try:
+            while True:
+                self.state_socket.recv(4096)
+        except BlockingIOError:
+            pass
+        self.state_socket.setblocking(True)
+
     # Test for robot controlmove_and_wait_for_pos
     def testRobot(self):
         try:
@@ -298,20 +315,11 @@ class UR_Robot:
         Drains all buffered packets and returns only the most recent one,
         so stale data is automatically skipped.
         """
-        if not hasattr(self, '_gs_call_count'):
-            self._gs_call_count = 0
-        self._gs_call_count += 1
-        call_id = self._gs_call_count
-
-        print(f"[get_state #{call_id}] START buf_len={len(self._state_buffer)}", flush=True)
-
         # Read at least one complete packet
         header = self._recv_at_least(self.state_socket, 4)
         msg_size = struct.unpack('!i', header)[0]
-        print(f"[get_state #{call_id}] msg_size={msg_size}, reading body ({msg_size-4} bytes)...", flush=True)
 
         if msg_size < 4 or msg_size > 2000:
-            print(f"[get_state #{call_id}] BAD msg_size={msg_size}, header bytes={header.hex()}", flush=True)
             # Re-align: discard buffer, read fresh
             self._state_buffer = b''
             self.state_socket.setblocking(False)
@@ -321,45 +329,34 @@ class UR_Robot:
             except BlockingIOError:
                 pass
             self.state_socket.setblocking(True)
-            # Read fresh header
             header = self._recv_at_least(self.state_socket, 4)
             msg_size = struct.unpack('!i', header)[0]
-            print(f"[get_state #{call_id}] after re-align: msg_size={msg_size}", flush=True)
 
         body = self._recv_at_least(self.state_socket, msg_size - 4)
         latest = header + body
-        print(f"[get_state #{call_id}] got packet ({len(latest)} bytes)", flush=True)
 
         # Drain any additional buffered packets, keep only the last
         self.state_socket.setblocking(False)
-        drained = 0
         try:
             while True:
                 chunk = self.state_socket.recv(4096)
                 if not chunk:
                     break
-                drained += len(chunk)
                 self._state_buffer += chunk
         except BlockingIOError:
             pass
         self.state_socket.setblocking(True)
-        print(f"[get_state #{call_id}] drained {drained} extra bytes, buf_len={len(self._state_buffer)}", flush=True)
 
-        # Parse any complete packets from the buffer, keep the last one
-        pkts_skipped = 0
         while len(self._state_buffer) >= 4:
             pkt_size = struct.unpack('!i', self._state_buffer[:4])[0]
             if pkt_size < 4 or pkt_size > 2000:
-                print(f"[get_state #{call_id}] invalid pkt_size={pkt_size} at drain offset, discarding buf", flush=True)
                 self._state_buffer = b''
                 break
             if len(self._state_buffer) < pkt_size:
-                break  # Partial packet — keep it for next call
+                break
             latest = self._state_buffer[:pkt_size]
             self._state_buffer = self._state_buffer[pkt_size:]
-            pkts_skipped += 1
 
-        print(f"[get_state #{call_id}] DONE skipped={pkts_skipped} remaining_buf={len(self._state_buffer)} returning {len(latest)} bytes", flush=True)
         return latest
     
     
