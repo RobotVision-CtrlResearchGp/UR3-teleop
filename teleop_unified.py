@@ -38,11 +38,20 @@ except ImportError:
 class TeleopAndRecordNode(Node):
     """Single node handling teleoperation and data recording"""
 
-    def __init__(self, num_cameras=2, save_path=None):
+    def __init__(self, num_cameras=2, save_path=None, control_mode='movej',
+                 control_rate=10.0, servoj_lookahead=0.2, servoj_gain=150,
+                 command_smoothing=0.25):
         super().__init__('teleop_and_record_node')
 
         self.num_cameras = num_cameras
         self.save_path = save_path
+        self.control_mode = control_mode
+        self.control_rate = control_rate
+        self.command_period = 1.0 / control_rate
+        self.servoj_lookahead = servoj_lookahead
+        self.servoj_gain = servoj_gain
+        self.command_smoothing = command_smoothing
+        self.smoothed_target_joints = None
 
         # Setup data directories
         self.setup_data_collection()
@@ -94,6 +103,14 @@ class TeleopAndRecordNode(Node):
         self.latest_joints = None
         self.latest_action = None
         self.frame_count = 0
+        self.grey_button_held = False
+        self.white_button_held = False
+        self.both_buttons_prev = False
+        self.last_gripper_step_time = 0.0
+        self.gripper_step_interval = 0.12
+        self.gripper_step_size = 8
+        self.gripper_speed = 200
+        self.gripper_force = 50
 
         # Save queue and thread for non-blocking saves
         self.save_queue = queue.Queue()
@@ -115,10 +132,12 @@ class TeleopAndRecordNode(Node):
 
         # Optional: Timer for fixed-rate camera capture
         # self.create_timer(0.1, self.capture_timer_callback)  # 10Hz
+        self.create_timer(self.gripper_step_interval, self.gripper_hold_timer_callback)
 
         self.get_logger().info('=' * 60)
         self.get_logger().info('Unified Teleoperation and Recording Node Started')
         self.get_logger().info(f'Cameras: {self.num_cameras} | Recording: ON | Teleoperation: ON')
+        self.get_logger().info(f'Robot control: {self.control_mode} at {self.control_rate:.1f} Hz')
         self.get_logger().info(f'Data directory: {self.root_data_dir}')
         self.get_logger().info('-' * 60)
         self.get_logger().info('Keyboard Controls:')
@@ -229,7 +248,7 @@ class TeleopAndRecordNode(Node):
         if self.save_path:
             self.root_data_dir = os.path.join(self.save_path, now)
         else:
-            self.root_data_dir = f"/mnt/home/Documents/synthesize_dataset/{now}"
+            self.root_data_dir = f"~/Documents/synthesize_dataset/{now}"
 
         os.makedirs(self.root_data_dir, exist_ok=True)
 
@@ -310,6 +329,7 @@ class TeleopAndRecordNode(Node):
 
                         self.get_logger().info('Press "n" for new episode or "r" to resume')
                         self.get_logger().info('=' * 50)
+                        self.robot.state_socket.close()
 
                     elif key == 'n':
                         # Start new episode
@@ -344,6 +364,7 @@ class TeleopAndRecordNode(Node):
                     elif key == 'f':
                         # Forget/discard current episode
                         if self.is_recording:
+                            self.current_iteration -= 1
                             # Stop both recording and teleoperation
                             self.is_recording = False
                             self.is_teleop_active = False  # Stop robot control
@@ -420,7 +441,7 @@ class TeleopAndRecordNode(Node):
     def phantom_callback(self, msg):
 
         now = time.time()
-        if hasattr(self, '_last_cb_time') and now - self._last_cb_time < 0.35:  # 20Hz max
+        if hasattr(self, '_last_cb_time') and now - self._last_cb_time < self.command_period:
             return
         self._last_cb_time = now
 
@@ -430,32 +451,50 @@ class TeleopAndRecordNode(Node):
 
         # Transform haptic to robot joints
         target_joints = [
-            msg.position[0] + 1.57,
+            msg.position[0] + 1.5708,
             -1.0 * msg.position[1],
-            1.57 - msg.position[2],
-            msg.position[4] + 0.9,
-            msg.position[3] - 4.71,
+            1.5708 - msg.position[2],
+            msg.position[4] + 1,
+            msg.position[3] - 4.7124,
             -1.0 * msg.position[5]
         ]
+        if self.smoothed_target_joints is None:
+            self.smoothed_target_joints = target_joints
+        else:
+            alpha = self.command_smoothing
+            self.smoothed_target_joints = [
+                (alpha * target) + ((1.0 - alpha) * previous)
+                for target, previous in zip(target_joints, self.smoothed_target_joints)
+            ]
+        command_joints = self.smoothed_target_joints
 
         # Get current state BEFORE movement
         current_state = self.robot.get_state()
         current_joints = self.robot.parse_tcp_state_data(current_state, 'joint_data')
 
         # Get current pose (translation and rotation)
-        current_pose = self.robot.parse_tcp_state_data(current_state, 'tool_data')
+        current_pose = self.robot.parse_tcp_state_data(current_state, 'cartesian_info')
 
         # Move robot
-        self.robot.move_j_fast(target_joints)
+        if self.control_mode == 'servoj':
+            self.robot.servo_j(
+                command_joints,
+                t=self.command_period,
+                lookahead_time=self.servoj_lookahead,
+                gain=self.servoj_gain
+            )
+        else:
+            self.robot.move_j_fast(command_joints)
 
-        target_pose=current_pose
+        current_state = self.robot.get_state()
+        target_pose=self.robot.parse_tcp_state_data(current_state, 'cartesian_info')
         # Log occasionally
         if not hasattr(self, 'move_count'):
             self.move_count = 0
         self.move_count += 1
 
         if self.move_count % 10 == 0:
-            self.get_logger().info(f'Move {self.move_count}')
+            self.get_logger().info(f'{self.control_mode} command {self.move_count}')
 
         # Queue data for saving (non-blocking)
         if self.is_recording:
@@ -463,7 +502,7 @@ class TeleopAndRecordNode(Node):
                 'iteration': self.current_iteration,
                 'frame': self.frame_count,
                 'joints': current_joints,
-                'action': target_joints,
+                'action': command_joints,
                 'pose_state': current_pose,  # Current end-effector pose [x,y,z,rx,ry,rz]
                 'pose_action': target_pose,  # Target end-effector pose [x,y,z,rx,ry,rz]
                 'gripper': self.robot.gripper.get_current_position() if hasattr(self.robot, 'gripper') else 0,
@@ -576,27 +615,47 @@ class TeleopAndRecordNode(Node):
         if len(msg.buttons) < 2:
             return
 
-        grey_button = msg.buttons[0]
-        white_button = msg.buttons[1]
+        grey_button = bool(msg.buttons[0])
+        white_button = bool(msg.buttons[1])
+        both_buttons = grey_button and white_button
+
+        self.grey_button_held = grey_button
+        self.white_button_held = white_button
 
         # Both buttons: Toggle recording
-        if grey_button and white_button:
+        if both_buttons and not self.both_buttons_prev:
             self.is_recording = not self.is_recording
             state = "ON" if self.is_recording else "OFF"
             self.get_logger().info(f'Recording: {state}')
 
-        # Single button: Gripper control
-        elif grey_button:
-            if hasattr(self.robot, 'gripper'):
-                pos = self.robot.gripper.get_current_position()
-                new_pos = min(pos + 10, 255)
-                self.robot.gripper.move(new_pos, 200, 50)
+        self.both_buttons_prev = both_buttons
 
-        elif white_button:
-            if hasattr(self.robot, 'gripper'):
-                pos = self.robot.gripper.get_current_position()
-                new_pos = max(pos - 10, 0)
-                self.robot.gripper.move(new_pos, 200, 50)
+        if not both_buttons:
+            self.step_gripper_from_buttons(force_step=True)
+
+    def gripper_hold_timer_callback(self):
+        """Continuously move the gripper while one haptic button is held."""
+        self.step_gripper_from_buttons(force_step=False)
+
+    def step_gripper_from_buttons(self, force_step=False):
+        if not hasattr(self.robot, 'gripper'):
+            return
+        if self.grey_button_held == self.white_button_held:
+            return
+
+        now = time.time()
+        if not force_step and now - self.last_gripper_step_time < self.gripper_step_interval:
+            return
+        self.last_gripper_step_time = now
+
+        pos = self.robot.gripper.get_current_position()
+        if self.grey_button_held:
+            new_pos = min(pos + self.gripper_step_size, 255)
+        else:
+            new_pos = max(pos - self.gripper_step_size, 0)
+
+        if new_pos != pos:
+            self.robot.gripper.move(new_pos, self.gripper_speed, self.gripper_force)
 
     def destroy_node(self):
         """Cleanup on shutdown"""
@@ -644,11 +703,33 @@ def main(args=None):
                         help='Number of cameras to use (0-4, default: 2)')
     parser.add_argument('--save-path', type=str, default=None,
                         help='Custom save path for data (default: /mnt/home/Documents/synthesize_dataset/)')
+    parser.add_argument('--control-mode', choices=['movej', 'servoj'], default='movej',
+                        help='Robot command used for live teleoperation (default: movej)')
+    parser.add_argument('--control-rate', type=float, default=10.0,
+                        help='Live teleoperation command rate in Hz (default: 10)')
+    parser.add_argument('--servoj-lookahead', type=float, default=0.2,
+                        help='UR servoj lookahead_time parameter (default: 0.2)')
+    parser.add_argument('--servoj-gain', type=int, default=150,
+                        help='UR servoj gain parameter (default: 150)')
+    parser.add_argument('--command-smoothing', type=float, default=0.25,
+                        help='Joint command smoothing alpha from 0-1; lower is smoother (default: 0.25)')
     parsed_args = parser.parse_args()
+    if parsed_args.control_rate <= 0:
+        parser.error('--control-rate must be greater than 0')
+    if not 0.0 < parsed_args.command_smoothing <= 1.0:
+        parser.error('--command-smoothing must be greater than 0 and less than or equal to 1')
 
     rclpy.init(args=args)
 
-    node = TeleopAndRecordNode(num_cameras=parsed_args.cameras, save_path=parsed_args.save_path)
+    node = TeleopAndRecordNode(
+        num_cameras=parsed_args.cameras,
+        save_path=parsed_args.save_path,
+        control_mode=parsed_args.control_mode,
+        control_rate=parsed_args.control_rate,
+        servoj_lookahead=parsed_args.servoj_lookahead,
+        servoj_gain=parsed_args.servoj_gain,
+        command_smoothing=parsed_args.command_smoothing
+    )
 
     print("\n" + "="*60)
     print("UNIFIED TELEOPERATION AND RECORDING")
@@ -656,6 +737,10 @@ def main(args=None):
     print(f"Configuration:")
     print(f"  • Cameras: {parsed_args.cameras}")
     print(f"  • Robot: UR3 at 192.168.1.120")
+    print(f"  • Control mode: {parsed_args.control_mode} at {parsed_args.control_rate:.1f} Hz")
+    print(f"  • Command smoothing: {parsed_args.command_smoothing}")
+    if parsed_args.control_mode == 'servoj':
+        print(f"  • servoj: lookahead={parsed_args.servoj_lookahead}, gain={parsed_args.servoj_gain}")
     print(f"  • Data saving: Enabled")
     if parsed_args.save_path:
         print(f"  • Save path: {parsed_args.save_path}")
@@ -663,7 +748,7 @@ def main(args=None):
         print(f"  • Save path: /mnt/home/Documents/synthesize_dataset/ (default)")
     print("\nArchitecture:")
     print("  • Single node for all operations")
-    print("  • Blocking move_j for precise control")
+    print("  • Configurable movej/servoj live teleoperation")
     print("  • Non-blocking saves via queue")
     print("  • Synchronized data collection")
     print("\nKeyboard Controls:")

@@ -11,17 +11,17 @@ cd teleop_haptic
 
 **Terminal 1 - Haptic Driver:**
 ```bash
-conda activate haptic_teleop
+conda activate temp3
 sudo chmod 777 /dev/ttyACM0
-cd ~/Geomagic_Touch_ROS_Drivers-hydro-devel
+cd Geomagic_Touch_ROS_Drivers-hydro-devel
 source install/setup.bash && ros2 launch omni_common omni_state.launch.py
 ```
 
 **Terminal 2 - Teleoperation:**
 ```bash
-conda activate haptic_teleop
+conda activate temp3
 cd /home/yjk/Documents/Projects/Python-Projects/teleop_haptic
-python teleop_unified.py --cameras 2
+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 python teleop_unified.py --cameras 2
 ```
 
 ## Keyboard Shortcuts

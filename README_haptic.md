@@ -95,6 +95,11 @@ pip install rclpy sensor-msgs
 python -c "import numpy; import cv2; import pyrealsense2 as rs; print('All packages installed successfully!')"
 ```
 
+### 5. download driver and dependency of haptic 
+in this web https://support.3dsystems.com/s/article/OpenHaptics-for-Linux-Developer-Edition-v34?language=en_US
+download OpenHaptics and Haptic device driver
+
+
 ## Project Structure
 
 ```

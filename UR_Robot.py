@@ -165,6 +165,17 @@ class UR_Robot:
 
         self.cmd_socket.send(str.encode(tcp_command))
 
+    def servo_j(self, joint_configuration, t=0.02, lookahead_time=0.1, gain=300):
+        tcp_command = "servoj([%f" % joint_configuration[0]
+        for joint_idx in range(1, 6):
+            tcp_command = tcp_command + (",%f" % joint_configuration[joint_idx])
+        tcp_command = tcp_command + (
+            "],t=%f,lookahead_time=%f,gain=%d)\n" %
+            (t, lookahead_time, gain)
+        )
+
+        self.cmd_socket.send(str.encode(tcp_command))
+
     # joint control
     '''
     move_j_p(self, tool_configuration,k_acc=1,k_vel=1,t=0,r=0)

@@ -408,7 +408,8 @@ int main(int argc, char** argv) {
   HDstring target_dev = device_name.c_str();
   hHD = hdInitDevice(target_dev);
   if (HD_DEVICE_ERROR(error = hdGetError())) {
-    RCLCPP_ERROR(omni_ros->get_logger(), "Failed to initialize haptic device");
+    RCLCPP_ERROR(omni_ros->get_logger(), "Failed to initialize haptic device [%s]", target_dev);
+    hduPrintError(stderr, &error, "hdInitDevice failed");
     return -1;
   }
   RCLCPP_INFO(omni_ros->get_logger(), "Found %s.", hdGetString(HD_DEVICE_MODEL_TYPE));
@@ -416,6 +417,7 @@ int main(int argc, char** argv) {
   hdStartScheduler();
   if (HD_DEVICE_ERROR(error = hdGetError())) {
     RCLCPP_ERROR(omni_ros->get_logger(), "Failed to start the scheduler");
+    hduPrintError(stderr, &error, "hdStartScheduler failed");
     return -1;
   }
   HHD_Auto_Calibration();
