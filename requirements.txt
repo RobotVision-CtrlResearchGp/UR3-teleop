@@ -1,19 +1,23 @@
 # Core dependencies for UR_Robot.py and teleop_unified.py
 numpy>=1.20.0
 pyrealsense2>=2.50.0
+pyorbbecsdk2==2.1.1
 opencv-python>=4.5.0
 Pillow>=9.0.0
+minimalmodbus==2.1.1
+pyserial==3.5
 
 # ROS2 dependencies (install via apt, not pip)
 # sudo apt install ros-<distro>-rclpy ros-<distro>-sensor-msgs
 
-# Optional: For camera support
-# pyrealsense2 is required if using RealSense cameras
+# Camera support
+# pyrealsense2 is required for RealSense; pyorbbecsdk2 is required for Orbbec.
 
 # Notes:
 # - UR_Robot.py requires: numpy, socket (built-in), struct (built-in), time (built-in), copy (built-in), math (built-in)
 # - UR_Robot.py optionally requires: pyrealsense2 (for Camera), opencv-python (for image processing)
-# - teleop_unified.py requires: rclpy, sensor_msgs (ROS2), numpy, pyrealsense2, opencv-python, Pillow
+# - teleop_unified.py requires: rclpy, sensor_msgs (ROS2), numpy, opencv-python, Pillow
+# - Camera backends are loaded only when their camera type is requested.
 # - teleop_unified.py also uses: time, os, datetime, threading, queue, argparse, sys, select, termios, tty (all built-in)
 
 # Installation instructions:

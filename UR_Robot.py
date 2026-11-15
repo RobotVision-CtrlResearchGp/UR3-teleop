@@ -6,12 +6,16 @@ import struct
 import numpy as np
 import math
 from real.realsenseD435 import Camera
-from real.robotiq_gripper import RobotiqGripper
+from real.gripper_backend import connect_gripper
 
 
 class UR_Robot:
     def __init__(self, tcp_host_ip="192.168.50.100", tcp_port=30002, workspace_limits=None,
-                 is_use_robotiq85=True, is_use_camera=True):
+                 is_use_robotiq85=True, is_use_camera=True,
+                 gripper_backend='native', gripper_serial_port=None,
+                 gripper_slave_id=9, gripper_baudrate=115200,
+                 gripper_open_position=0, gripper_closed_position=255,
+                 activate_gripper=False):
         # Init varibles
         if workspace_limits is None:
             workspace_limits = [[-0.7, 0.7], [-0.7, 0.7], [0.00, 0.6]]
@@ -20,6 +24,11 @@ class UR_Robot:
         self.tcp_port = tcp_port
         self.is_use_robotiq85 = is_use_robotiq85
         self.is_use_camera = is_use_camera
+        self.gripper_options = dict(
+            backend=gripper_backend, robot_ip=tcp_host_ip,
+            serial_port=gripper_serial_port, slave_id=gripper_slave_id,
+            baudrate=gripper_baudrate, open_position=gripper_open_position,
+            closed_position=gripper_closed_position, activate=activate_gripper)
 
 
         # UR5 robot configuration
@@ -37,17 +46,6 @@ class UR_Robot:
         # Tool pose tolerance for blocking calls
         self.tool_pose_tolerance = [0.002, 0.002, 0.002, 0.01, 0.01, 0.01]
 
-        # robotiq85 gripper configuration
-        if(self.is_use_robotiq85):
-            # reference https://gitlab.com/sdurobotics/ur_rtde
-            # Gripper activate
-            self.gripper = RobotiqGripper()
-            self.gripper.connect(self.tcp_host_ip, 63352)  # don't change the 63352 port
-            self.gripper._reset()
-            print("Activating gripper...")
-            self.gripper.activate()
-            time.sleep(1.5)
-        
         # realsense configuration
         if(self.is_use_camera):
             # Fetch RGB-D data from RealSense camera
@@ -64,24 +62,30 @@ class UR_Robot:
                              (0 / 360.0) * 2 * np.pi, -(90 / 360.0) * 2 * np.pi,
                              -(0 / 360.0) * 2 * np.pi, 0.0]
         
-        self.cmd_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self.cmd_socket.connect((self.tcp_host_ip, 30002))
-
-        self.state_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self.state_socket.connect((self.tcp_host_ip, 30003))
-        self._state_buffer = b''
-        # Drain initial data so the TCP receive buffer doesn't fill up
-        # and cause the robot to stop streaming
-        time.sleep(0.1)  # Let some data arrive
-        self.state_socket.setblocking(False)
         try:
-            while True:
-                self.state_socket.recv(4096)
-        except BlockingIOError:
-            pass
-        self.state_socket.setblocking(True)
+            if self.is_use_robotiq85:
+                self.gripper = connect_gripper(**self.gripper_options)
+            self.cmd_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            self.cmd_socket.connect((self.tcp_host_ip, 30002))
+
+            self.state_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            self.state_socket.connect((self.tcp_host_ip, 30003))
+            self._state_buffer = b''
+        except BaseException:
+            self.disconnect()
+            raise
         # test
         # self.testRobot()
+    def disconnect(self):
+        try:
+            if hasattr(self, 'gripper'):
+                self.gripper.disconnect()
+        finally:
+            for name in ('cmd_socket', 'state_socket'):
+                sock = getattr(self, name, None)
+                if sock is not None:
+                    sock.close()
+
     def reconnect_state_socket(self):
         try:
             self.state_socket.close()
@@ -90,14 +94,6 @@ class UR_Robot:
         self.state_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.state_socket.connect((self.tcp_host_ip, 30003))
         self._state_buffer = b''
-        time.sleep(0.1)
-        self.state_socket.setblocking(False)
-        try:
-            while True:
-                self.state_socket.recv(4096)
-        except BlockingIOError:
-            pass
-        self.state_socket.setblocking(True)
 
     # Test for robot controlmove_and_wait_for_pos
     def testRobot(self):
@@ -133,23 +129,46 @@ class UR_Robot:
             print("Test fail! ")
     
 
-    def move_j(self, joint_configuration,k_acc=1,k_vel=1,t=0,r=0):
-        self.tcp_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self.tcp_socket.connect((self.tcp_host_ip, self.tcp_port))
-        tcp_command = "movej([%f" % joint_configuration[0]  #"movej([]),a=,v=,\n"
-        for joint_idx in range(1,6):
-            tcp_command = tcp_command + (",%f" % joint_configuration[joint_idx])
-        tcp_command = tcp_command + "],a=%f,v=%f,t=%f,r=%f)\n" % (k_acc*self.joint_acc, k_vel*self.joint_vel,t,r)
-        self.tcp_socket.send(str.encode(tcp_command))
+    @staticmethod
+    def _read_realtime_packet(sock, deadline):
+        """Read one framed packet, including when TCP fragments the header/body."""
+        def read_exact(size):
+            data = bytearray()
+            while len(data) < size:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Timed out waiting for robot joint target")
+                sock.settimeout(remaining)
+                chunk = sock.recv(size - len(data))
+                if not chunk:
+                    raise ConnectionError("Robot realtime state socket closed")
+                data.extend(chunk)
+            return bytes(data)
 
-        # Block until robot reaches home state
-        state_data = self.tcp_socket.recv(1500)
-        actual_joint_positions = self.parse_tcp_state_data(state_data, 'joint_data')
-        while not all([np.abs(actual_joint_positions[j] - joint_configuration[j]) < self.joint_tolerance for j in range(6)]):
-            state_data = self.tcp_socket.recv(1500)
-            actual_joint_positions = self.parse_tcp_state_data(state_data, 'joint_data')
-            time.sleep(0.01)
-        self.tcp_socket.close()
+        header = read_exact(4)
+        size = struct.unpack('!i', header)[0]
+        if not 4 <= size <= 2000:
+            raise ValueError(f"Invalid realtime packet size: {size}")
+        return header + read_exact(size - 4)
+
+    def move_j(self, joint_configuration, k_acc=1, k_vel=1, t=0, r=0,
+               timeout=60.0):
+        if timeout <= 0 or not math.isfinite(timeout):
+            raise ValueError("Move timeout must be finite and positive")
+        deadline = time.monotonic() + timeout
+        # A dedicated feedback connection avoids sharing the callback's buffer.
+        # URScript goes through cmd_socket (30002), never the RTDE port (30004).
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as feedback:
+            feedback.settimeout(timeout)
+            feedback.connect((self.tcp_host_ip, 30003))
+            self.move_j_fast(joint_configuration, k_acc, k_vel, t, r)
+            while True:
+                state_data = self._read_realtime_packet(feedback, deadline)
+                actual = self.parse_tcp_state_data(state_data, 'joint_data')
+                if all(abs(actual[j] - joint_configuration[j]) < self.joint_tolerance
+                       for j in range(6)):
+                    return
+
     # joint control
     '''
     input:joint_configuration = joint angle
@@ -163,7 +182,8 @@ class UR_Robot:
 
         # time.sleep(0.02)
 
-        self.cmd_socket.send(str.encode(tcp_command))
+        self.cmd_socket.sendall(str.encode(tcp_command))
+        return tcp_command
 
     def servo_j(self, joint_configuration, t=0.02, lookahead_time=0.1, gain=300):
         tcp_command = "servoj([%f" % joint_configuration[0]
@@ -174,7 +194,8 @@ class UR_Robot:
             (t, lookahead_time, gain)
         )
 
-        self.cmd_socket.send(str.encode(tcp_command))
+        self.cmd_socket.sendall(str.encode(tcp_command))
+        return tcp_command
 
     # joint control
     '''
@@ -275,14 +296,8 @@ class UR_Robot:
         self.go_home()
         # robotiq85 gripper configuration
         if (self.is_use_robotiq85):
-            # reference https://gitlab.com/sdurobotics/ur_rtde
-            # Gripper activate
-            self.gripper = RobotiqGripper()
-            self.gripper.connect(self.tcp_host_ip, 63352)  # don't change the 63352 port
-            self.gripper._reset()
-            print("Activating gripper...")
-            self.gripper.activate()
-            time.sleep(1.5)
+            self.gripper.disconnect()
+            self.gripper = connect_gripper(**self.gripper_options)
 
         # realsense configuration
         if (self.is_use_camera):
@@ -317,60 +332,46 @@ class UR_Robot:
     
     # get robot current state and information
     def get_state(self):
-        # self.tcp_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        # self.tcp_socket.connect((self.tcp_host_ip, self.tcp_port))
-        # state_data = self.tcp_socket.recv(1500)
-        # self.tcp_socket.close()
-        # return state_data
-        """Read the latest complete state packet from persistent socket.
-        Drains all buffered packets and returns only the most recent one,
-        so stale data is automatically skipped.
-        """
-        # Read at least one complete packet
-        header = self._recv_at_least(self.state_socket, 4)
-        msg_size = struct.unpack('!i', header)[0]
-
-        if msg_size < 4 or msg_size > 2000:
-            # Re-align: discard buffer, read fresh
-            self._state_buffer = b''
-            self.state_socket.setblocking(False)
-            try:
-                while True:
-                    self.state_socket.recv(4096)
-            except BlockingIOError:
-                pass
-            self.state_socket.setblocking(True)
-            header = self._recv_at_least(self.state_socket, 4)
-            msg_size = struct.unpack('!i', header)[0]
-
-        body = self._recv_at_least(self.state_socket, msg_size - 4)
-        latest = header + body
-
-        # Drain any additional buffered packets, keep only the last
-        self.state_socket.setblocking(False)
+        """Return the newest complete packet, retaining partial frames on timeout."""
+        sock = self.state_socket
+        previous_timeout = sock.gettimeout()
+        deadline = time.monotonic() + 0.1
+        latest = None
         try:
-            while True:
-                chunk = self.state_socket.recv(4096)
+            # Bound draining so a continuously readable stream cannot starve control.
+            for _ in range(256):
+                while len(self._state_buffer) >= 4:
+                    size = struct.unpack('!i', self._state_buffer[:4])[0]
+                    if not 4 <= size <= 2000:
+                        raise ValueError(f'Invalid state packet size: {size}')
+                    if len(self._state_buffer) < size:
+                        break
+                    latest = self._state_buffer[:size]
+                    self._state_buffer = self._state_buffer[size:]
+
+                if latest is not None:
+                    sock.setblocking(False)
+                else:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError('Timed out waiting for a complete robot state packet')
+                    sock.settimeout(remaining)
+                try:
+                    chunk = sock.recv(4096)
+                except BlockingIOError:
+                    if latest is not None:
+                        return latest
+                    continue
                 if not chunk:
-                    break
+                    raise ConnectionError('State socket closed')
                 self._state_buffer += chunk
-        except BlockingIOError:
-            pass
-        self.state_socket.setblocking(True)
+            if latest is None:
+                raise TimeoutError('No complete robot state packet received')
+            return latest
+        finally:
+            sock.settimeout(previous_timeout)
 
-        while len(self._state_buffer) >= 4:
-            pkt_size = struct.unpack('!i', self._state_buffer[:4])[0]
-            if pkt_size < 4 or pkt_size > 2000:
-                self._state_buffer = b''
-                break
-            if len(self._state_buffer) < pkt_size:
-                break
-            latest = self._state_buffer[:pkt_size]
-            self._state_buffer = self._state_buffer[pkt_size:]
 
-        return latest
-    
-    
     # get robot current joint angles and cartesian pose
     def parse_tcp_state_data(self, data, subpasckage):
         dic = {'MessageSize': 'i', 'Time': 'd', 'q target': '6d', 'qd target': '6d', 'qdd target': '6d',

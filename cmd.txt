@@ -1,0 +1,11 @@
+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 \
+  python teleop_unified.py \
+    --camera realsense:922612070843 \
+    --camera orbbec:CV28460000FJ \
+    --gripper-control-mode binary \
+    --control-mode servoj \
+    --control-rate 10 \
+    --servoj-lookahead 0.1 \
+    --servoj-gain 300 \
+    --command-smoothing 0.4 \
+    --save-path /home/yjk/Documents/synthesize_dataset/
