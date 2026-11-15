@@ -176,14 +176,9 @@ LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 python teleop_unified.py --c
 # Run without cameras
 python teleop_unified.py --cameras 0
 
-# Run with 1 camera
-python teleop_unified.py --cameras 1
 
 # Run with 2 cameras (default)
 python teleop_unified.py --cameras 2
-
-# Run with 4 cameras
-python teleop_unified.py --cameras 4
 
 # Specify custom save path
 python teleop_unified.py --cameras 2 --save-path /path/to/your/data
@@ -464,18 +459,6 @@ target_joints = [
 - **Smooth movements**: Move haptic device smoothly for better data quality
 - **Test first**: Do a test run without cameras to verify robot behavior
 
-## Safety Notes
-
-⚠️ **Important Safety Information**:
-
-1. **Emergency Stop**: Keep the robot's emergency stop button accessible at all times
-2. **Workspace**: Ensure the robot workspace is clear of obstacles and people
-3. **Speed Limits**: Default speeds are conservative; increase only after testing
-4. **Home Position**: Verify home position is safe before first run
-5. **Monitoring**: Always monitor the robot during teleoperation
-6. **Network**: Use a dedicated network for robot communication to avoid latency
-7. **Gripper**: Be careful with gripper force settings to avoid damaging objects
-
 ## Performance Notes
 
 - **Control Loop**: Blocking move_j ensures precise control but limits speed
@@ -484,29 +467,3 @@ target_joints = [
 - **Camera Impact**: More cameras reduce frame rate slightly
 - **Queue Monitoring**: Watch queue size in logs; large queues indicate slow saving
 
-## Common Issues and Solutions
-
-| Issue | Solution |
-|-------|----------|
-| Robot not moving | Check IP address and network connection |
-| Cameras not detected | Verify USB 3.0 connection, run `rs-enumerate-devices` |
-| Haptic device not responding | Check `/dev/ttyACM*` permissions and device connection |
-| Terminal frozen after quit | Run `reset` or `stty sane` in another terminal |
-| Import errors | Activate correct conda environment |
-| Slow frame rate | Reduce number of cameras or check save queue size |
-
-## License
-
-[Add your license information here]
-
-## Contact
-
-[Add your contact information here]
-
-## Acknowledgments
-
-- UR Robot SDK
-- Intel RealSense SDK
-- ROS2 Community
-- Robotiq Gripper SDK
-- Geomagic Touch (Phantom Omni) Drivers
