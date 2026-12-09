@@ -23,6 +23,9 @@ PYTHONDONTWRITEBYTECODE=1 .runtime/smooth-trial-venv/bin/python \
 python3 <发布目录>/scripts/verify-teleop-release.py <发布目录>
 ```
 
+校验器严格检查整个解压目录：登记文件缺失、内容变化、额外文件、符号链接或异常清单都会失败。
+请先校验原始解压副本，再安装环境或运行程序；`.venv`、`.runtime` 等运行输出也不自动豁免。
+需要复核时使用新的原始解压副本，并同时核对压缩包外部的sha256文件。
 这检查发布文件完整性，不证明硬件运动安全。发布包的 `validation/` 保存实际软件验证日志。
 
 ## 2. 环境和无设备自检
