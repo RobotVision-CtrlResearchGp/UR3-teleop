@@ -1,4 +1,4 @@
-"""Robotiq 2F Modbus RTU driver. No automatic activation or motion retries."""
+"""Robotiq RTU: bounded CRC read recovery; no activation or motion retries."""
 from dataclasses import dataclass, asdict
 import math
 import threading
@@ -32,6 +32,11 @@ def byte_value(value, name):
 
 
 class RobotiqModbusGripper:
+    # Keep two status attempts below the guarded controller's 0.30 s freshness
+    # threshold. Each serial read/write is bounded at 0.05 s; reject late data.
+    STATUS_READ_BUDGET_S = .20
+    SERIAL_TIMEOUT_S = .05
+
     def __init__(self, port, slave_id=9, baudrate=115200, open_position=0,
                  closed_position=255, speed=30, force=20,
                  timeout_s=15.0):
@@ -52,6 +57,9 @@ class RobotiqModbusGripper:
         self._io_lock = threading.RLock()
         self._command_lock = threading.Lock()
         self._cancel = threading.Event()
+        self.communication_stats = dict(status_reads=0, crc_errors=0,
+                                        recovered_reads=0, failed_reads=0)
+        self.last_status_read_s = None
 
     def connect(self):
         with self._io_lock:
@@ -62,8 +70,8 @@ class RobotiqModbusGripper:
 
             # Set exclusivity before opening; never share a serial bus with another controller.
             port = serial.Serial(port=None, baudrate=self.baudrate, bytesize=8,
-                                 parity="N", stopbits=1, timeout=.5,
-                                 write_timeout=.5, exclusive=True)
+                                 parity="N", stopbits=1, timeout=self.SERIAL_TIMEOUT_S,
+                                 write_timeout=self.SERIAL_TIMEOUT_S, exclusive=True)
             try:
                 port.port = self.port
                 port.open()
@@ -90,8 +98,33 @@ class RobotiqModbusGripper:
         return self._device
 
     def read_status(self):
+        import minimalmodbus
         with self._io_lock:
-            words = self._require_device().read_registers(2000, 3, functioncode=3)
+            started = time.monotonic()
+            self.communication_stats['status_reads'] += 1
+            try:
+                for attempt in range(2):
+                    try:
+                        words = self._require_device().read_registers(2000, 3, functioncode=3)
+                    except minimalmodbus.InvalidResponseError as exc:
+                        # A corrupt response is never decoded or published. Only
+                        # FC03 is repeated, never activation, stop or move writes.
+                        if 'Checksum error' not in str(exc):
+                            raise
+                        self.communication_stats['crc_errors'] += 1
+                        if attempt == 1 or time.monotonic()-started >= self.STATUS_READ_BUDGET_S/2:
+                            raise
+                        continue
+                    if time.monotonic()-started > self.STATUS_READ_BUDGET_S:
+                        raise TimeoutError('Status response exceeded the 0.20 s freshness budget')
+                    if attempt:
+                        self.communication_stats['recovered_reads'] += 1
+                    break
+            except BaseException:
+                self.communication_stats['failed_reads'] += 1
+                raise
+            finally:
+                self.last_status_read_s = time.monotonic()-started
         data = b"".join(int(word).to_bytes(2, "big") for word in words)
         if len(data) != 6:
             raise RuntimeError("Incomplete Robotiq status response.")

@@ -23,11 +23,21 @@
 #include "omni_msgs/msg/omni_feedback.hpp"
 #include "omni_msgs/msg/omni_state.hpp"
 #include <pthread.h>
+#include "hardware_sample.hpp"
 
 float prev_time;
 int calibrationStyle;
 
+struct TouchSnapshot {
+  hduVector3Dd position;
+  hduVector3Dd velocity;
+  hduQuaternion rot;
+  float thetas[7]{};
+  int buttons[2]{};
+};
+
 struct OmniState {
+  touch_sampling::HardwareSample<TouchSnapshot> sampled;
   hduVector3Dd position;  //3x1 vector of position
   hduVector3Dd velocity;  //3x1 vector of velocity
   hduVector3Dd inp_vel1;  //3x1 history of velocity used for filtering velocity estimate
@@ -59,6 +69,7 @@ public:
   rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr joint_publisher;
   rclcpp::Subscription<omni_msgs::msg::OmniFeedback>::SharedPtr haptic_sub;
   std::string omni_name, ref_frame, units;
+  bool button_state_published = false;
 
   OmniState *state;
 
@@ -116,6 +127,7 @@ public:
     state->buttons_prev[1] = 0;
     hduVector3Dd zeros(0, 0, 0);
     state->velocity = zeros;
+    state->force = zeros;
     state->inp_vel1 = zeros;  //3x1 history of velocity
     state->inp_vel2 = zeros;  //3x1 history of velocity
     state->inp_vel3 = zeros;  //3x1 history of velocity
@@ -162,45 +174,52 @@ public:
   }
 
   void publish_omni_state() {
+    touch_sampling::HardwareSample<TouchSnapshot>::Snapshot captured;
+    if (!state->sampled.read(captured)) {
+      RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+                          "No fresh Touch hardware sample; state/pose/joint/button publication withheld");
+      return;
+    }
+    const auto &sample = captured.value;
     // Build the state msg
     omni_msgs::msg::OmniState state_msg;
     // Locked
     state_msg.locked = state->lock;
     state_msg.close_gripper = state->close_gripper;
     // Position
-    state_msg.pose.position.x = state->position[0];
-    state_msg.pose.position.y = state->position[1];
-    state_msg.pose.position.z = state->position[2];
+    state_msg.pose.position.x = sample.position[0];
+    state_msg.pose.position.y = sample.position[1];
+    state_msg.pose.position.z = sample.position[2];
     // Orientation
-    state_msg.pose.orientation.x = state->rot.v()[0];
-    state_msg.pose.orientation.y = state->rot.v()[1];
-    state_msg.pose.orientation.z = state->rot.v()[2];
-    state_msg.pose.orientation.w = state->rot.s();
+    state_msg.pose.orientation.x = sample.rot.v()[0];
+    state_msg.pose.orientation.y = sample.rot.v()[1];
+    state_msg.pose.orientation.z = sample.rot.v()[2];
+    state_msg.pose.orientation.w = sample.rot.s();
     // Velocity
-    state_msg.velocity.x = state->velocity[0];
-    state_msg.velocity.y = state->velocity[1];
-    state_msg.velocity.z = state->velocity[2];
+    state_msg.velocity.x = sample.velocity[0];
+    state_msg.velocity.y = sample.velocity[1];
+    state_msg.velocity.z = sample.velocity[2];
     // TODO: Append Current to the state msg
-    state_msg.header.stamp = this->now();
+    state_msg.header.stamp = rclcpp::Time(captured.system_ns);
     state_publisher->publish(state_msg);
 
     // Publish the JointState msg
     sensor_msgs::msg::JointState joint_state;
-    joint_state.header.stamp = this->now();
+    joint_state.header.stamp = state_msg.header.stamp;
     joint_state.name.resize(6);
     joint_state.position.resize(6);
     joint_state.name[0] = "waist";
-    joint_state.position[0] = -state->thetas[1];
+    joint_state.position[0] = -sample.thetas[1];
     joint_state.name[1] = "shoulder";
-    joint_state.position[1] = state->thetas[2];
+    joint_state.position[1] = sample.thetas[2];
     joint_state.name[2] = "elbow";
-    joint_state.position[2] = state->thetas[3];
+    joint_state.position[2] = sample.thetas[3];
     joint_state.name[3] = "yaw";
-    joint_state.position[3] = -state->thetas[4] + M_PI;
+    joint_state.position[3] = -sample.thetas[4] + M_PI;
     joint_state.name[4] = "pitch";
-    joint_state.position[4] = -state->thetas[5] - 3*M_PI/4;
+    joint_state.position[4] = -sample.thetas[5] - 3*M_PI/4;
     joint_state.name[5] = "roll";
-    joint_state.position[5] = -state->thetas[6] - M_PI;
+    joint_state.position[5] = -sample.thetas[6] - M_PI;
     joint_publisher->publish(joint_state);
 
     // Build the pose msg
@@ -214,25 +233,26 @@ public:
     pose_publisher->publish(pose_msg);
 
     // Publish button events only on state changes
-    if ((state->buttons[0] != state->buttons_prev[0])
-        or (state->buttons[1] != state->buttons_prev[1]))
+    if (!button_state_published || (sample.buttons[0] != state->buttons_prev[0])
+        or (sample.buttons[1] != state->buttons_prev[1]))
     {
       sensor_msgs::msg::Joy button_event;
-      button_event.header.stamp = this->now();
+      button_event.header.stamp = state_msg.header.stamp;
       button_event.header.frame_id = "";
       button_event.buttons.resize(2);
-      button_event.buttons[0] = state->buttons[0];  // grey_button
-      button_event.buttons[1] = state->buttons[1];  // white_button
+      button_event.buttons[0] = sample.buttons[0];  // grey_button
+      button_event.buttons[1] = sample.buttons[1];  // white_button
       button_publisher->publish(button_event);
+      button_state_published = true;
 
-      if (state->buttons[0] == 1) {
+      if (sample.buttons[0] == 1) {
         state->close_gripper = !(state->close_gripper);
       }
-      if (state->buttons[1] == 1) {
+      if (sample.buttons[1] == 1) {
         state->lock = !(state->lock);
       }
-      state->buttons_prev[0] = state->buttons[0];
-      state->buttons_prev[1] = state->buttons[1];
+      state->buttons_prev[0] = sample.buttons[0];
+      state->buttons_prev[1] = sample.buttons[1];
     }
   }
 };
@@ -303,9 +323,11 @@ HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData)
 
   HDErrorInfo error;
   if (HD_DEVICE_ERROR(error = hdGetError())) {
+    omni_state->sampled.invalidate();
     hduPrintError(stderr, &error, "Error during main scheduler callback");
     if (hduIsSchedulerError(&error))
       return HD_CALLBACK_DONE;
+    return HD_CALLBACK_CONTINUE;
   }
 
   float t[7] = { 0., omni_state->joints[0], omni_state->joints[1],
@@ -313,6 +335,14 @@ HDCallbackCode HDCALLBACK omni_state_callback(void *pUserData)
       gimbal_angles[1], gimbal_angles[2] };
   for (int i = 0; i < 7; i++)
     omni_state->thetas[i] = t[i];
+  TouchSnapshot snapshot;
+  snapshot.position = omni_state->position;
+  snapshot.velocity = omni_state->velocity;
+  snapshot.rot = omni_state->rot;
+  for (int i = 0; i < 7; ++i) snapshot.thetas[i] = omni_state->thetas[i];
+  for (int i = 0; i < 2; ++i) snapshot.buttons[i] = omni_state->buttons[i];
+  omni_state->sampled.update(snapshot, touch_sampling::system_now_ns(),
+                           touch_sampling::steady_now_ns());
   return HD_CALLBACK_CONTINUE;
 }
 

@@ -1,0 +1,8 @@
+# Validated Python 3.12 release dependencies; ROS 2 Jazzy/rclpy supplied by the host.
+numpy==1.26.4
+ruckig==0.12.2
+ur_rtde==1.6.2
+Pillow==10.2.0
+minimalmodbus==2.1.1
+pyserial==3.5
+pyrealsense2==2.59.2.11152

@@ -8,3 +8,7 @@ Log/
 /tests
 /data
 
+
+# Ubuntu 24.04 isolated local environment
+.venv/
+.runtime/

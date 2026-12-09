@@ -1,0 +1,16 @@
+# Ubuntu 24.04 / Python 3.12 / ROS 2 Jazzy
+# Orbbec 2.1.1 requires NumPy >=2.1 on Python 3.12.
+numpy==2.2.6
+opencv-python==4.11.0.86
+Pillow>=10
+minimalmodbus==2.1.1
+pyserial==3.5
+colcon-common-extensions==0.3.0
+catkin-pkg
+empy==3.3.4
+lark
+PyYAML
+setuptools<80
+pyrealsense2
+pyorbbecsdk2==2.1.1
+xacro==2.1.1

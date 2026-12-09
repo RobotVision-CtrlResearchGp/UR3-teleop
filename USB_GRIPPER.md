@@ -3,10 +3,11 @@
 The Geomagic launch command is unchanged. Only the second terminal's
 `teleop_unified.py` selects the gripper transport. No VLMasAM import is required.
 
-Install into the environment used for teleoperation:
+Use the local project environment (dependencies are installed):
 
 ```bash
-conda activate haptic_teleop
+cd /home/jj/projects/UR3-teleop
+source scripts/activate-jj.sh
 python -m pip install minimalmodbus==2.1.1 pyserial==3.5
 ```
 
@@ -14,7 +15,7 @@ Add these arguments to the existing teleoperation command:
 
 ```bash
 --gripper-backend usb_modbus \
---gripper-serial-port /dev/serial/by-id/usb-FTDI_USB_TO_RS-485_DA61JBAY-if00-port0 \
+--gripper-serial-port /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_AB0MLQCE-if00-port0 \
 --gripper-open-position 3 --gripper-closed-position 227 \
 --gripper-speed 30 --gripper-force 20
 ```
@@ -36,16 +37,42 @@ previous teleop values can be requested explicitly with `--gripper-speed 200
 
 Both `--gripper-control-mode binary` and `continuous` remain available. `move()`
 waits only for serial communication, not completion of finger travel. Each serial
-read/write timeout is 0.5 seconds. Blocking grasp helpers have a 15-second motion
+read/write timeout is 0.05 seconds. Blocking grasp helpers have a 15-second motion
 timeout. Shutdown attempts to stop USB finger motion and releases the connection.
 
 Saved gripper values remain actual raw encoder positions (0-255, increasing toward
 closed), not normalized opening fractions or commanded targets. The open/closed
 arguments clip USB command endpoints; they do not rescale recorded feedback.
-The 3/227 endpoints are specific to the previously tested gripper.
+The 3/227 endpoints were observed in the current gripper full-stroke trial on 2026-11-24.
+
+For current data collection, run `bash scripts/teach-jj.sh`. It selects USB,
+records one RealSense RGB-D stream, starts paused, and reads USB status every
+0.1 seconds even while paused. Unrecovered status or command errors pause control without
+replaying motion; communication recovery requires an explicit operator restart.
+Pausing attempts arm and USB gripper stops independently. No reset/activation is
+sent. Preserve continuous communication during waits: fault 0x09 reports a
+communication gap of at least one second.
+
+Status reads reject every invalid CRC. A CRC failure permits one additional FC03
+read, with a 0.20-second total read budget; non-CRC errors and gripper faults are
+not retried. No activation, move or stop write is automatically repeated.
+The observed healthy baseline was 607/607 reads, maximum round trip 0.019 s;
+0.05-second I/O timeouts and the 0.20-second read budget stay below the existing
+0.30-second guarded input freshness check. Freshness is checked again after USB
+and camera work, before a servo command can be sent. These are engineering
+budgets, not a measured physical stop guarantee.
+
+Counters for CRC frames, successful read recoveries and failed reads are exposed
+in ROS feedback under `link`. A recovered read is not reported as a clean physical
+link. Persistent CRC failures still pause control. RealSense streaming plus an
+independent read-only serial loop reproduced one CRC error and one Linux UART
+framing error in 596 reads; the physical/USB-driver cause is not yet identified.
+The USB Hub topology alone did not justify blaming the user's rear connector.
 
 Offline checks (no hardware):
 
 ```bash
-python -B -m unittest discover -s tests -p 'test_usb_gripper.py' -v
+python -B scripts/check-usb-gripper-recovery.py
+python -B scripts/check-guarded-teach.py
+python -B scripts/check-data-paths.py
 ```

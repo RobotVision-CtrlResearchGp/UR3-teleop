@@ -1,0 +1,12 @@
+{
+  "asset": "ur3_nominal.urdf",
+  "source_path": ".runtime/sim/ur3.urdf",
+  "origin_xacro": "/home/jj/projects/UR3-teleop/.runtime/ros/install/ur_description/share/ur_description/urdf/ur.urdf.xacro",
+  "calibrated": false,
+  "calibration_note": "Nominal UR3 kinematic model from ur_description. NOT extracted from or calibrated against the physical CB3 PolyScope 3.15 controller. Do not treat FK/IK from this URDF as calibrated real-robot kinematics.",
+  "frames": {
+    "base_link": "ROS REP-103 root link (X+ forward, Y+ left, Z+ up)",
+    "base": "UR controller Base coordinate frame (rotated pi rad around Z relative to base_link)",
+    "tool0": "All-zero flange tool frame (historical TCP offset is zero; does not include Robotiq gripper length)"
+  }
+}

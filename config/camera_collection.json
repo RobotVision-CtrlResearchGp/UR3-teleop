@@ -1,0 +1,30 @@
+{
+  "record_hz": 30.0,
+  "sync_mode": "timer",
+  "image_format": "npy",
+  "jpeg_quality": 90,
+  "queue_maxsize": 512,
+  "teleop_udp_host": "127.0.0.1",
+  "teleop_udp_port": 18765,
+  "teleop_stale_s": 0.30,
+  "camera_stale_s": 0.30,
+  "output_root": "/home/jj/桌面/UR3采集数据",
+  "cameras": [
+    {
+      "name": "camera_0",
+      "type": "realsense",
+      "serial": "922612070843",
+      "width": 640,
+      "height": 480,
+      "fps": 30
+    },
+    {
+      "name": "camera_1",
+      "type": "realsense",
+      "serial": "239722071238",
+      "width": 640,
+      "height": 480,
+      "fps": 30
+    }
+  ]
+}

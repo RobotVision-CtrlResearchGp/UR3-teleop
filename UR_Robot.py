@@ -7,6 +7,7 @@ import numpy as np
 import math
 from real.realsenseD435 import Camera
 from real.gripper_backend import connect_gripper
+from real.ur_script_channel import ScriptCommandChannel
 
 
 class UR_Robot:
@@ -15,7 +16,7 @@ class UR_Robot:
                  gripper_backend='native', gripper_serial_port=None,
                  gripper_slave_id=9, gripper_baudrate=115200,
                  gripper_open_position=0, gripper_closed_position=255,
-                 activate_gripper=False):
+                 activate_gripper=False, allow_inactive_gripper=False):
         # Init varibles
         if workspace_limits is None:
             workspace_limits = [[-0.7, 0.7], [-0.7, 0.7], [0.00, 0.6]]
@@ -28,7 +29,8 @@ class UR_Robot:
             backend=gripper_backend, robot_ip=tcp_host_ip,
             serial_port=gripper_serial_port, slave_id=gripper_slave_id,
             baudrate=gripper_baudrate, open_position=gripper_open_position,
-            closed_position=gripper_closed_position, activate=activate_gripper)
+            closed_position=gripper_closed_position, activate=activate_gripper,
+            allow_inactive=allow_inactive_gripper)
 
 
         # UR5 robot configuration
@@ -65,8 +67,7 @@ class UR_Robot:
         try:
             if self.is_use_robotiq85:
                 self.gripper = connect_gripper(**self.gripper_options)
-            self.cmd_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            self.cmd_socket.connect((self.tcp_host_ip, 30002))
+            self.cmd_socket = ScriptCommandChannel(self.tcp_host_ip)
 
             self.state_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             self.state_socket.connect((self.tcp_host_ip, 30003))
@@ -85,6 +86,16 @@ class UR_Robot:
                 sock = getattr(self, name, None)
                 if sock is not None:
                     sock.close()
+
+    def stop_j(self):
+        """Invalidate the old stream before submitting one stop on a fresh channel.
+
+        No prior motion is replayed. This is a software stop request, not proof
+        that the controller accepted it or that the physical arm is stationary.
+        """
+        self.cmd_socket.close()
+        self.cmd_socket = ScriptCommandChannel(self.tcp_host_ip)
+        self.cmd_socket.sendall(b'stopj(0.5)\n')
 
     def reconnect_state_socket(self):
         try:

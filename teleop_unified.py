@@ -8,7 +8,9 @@ Keyboard control for episode management
 
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import JointState, Joy
+from std_msgs.msg import String
 import numpy as np
 import time
 import os
@@ -20,6 +22,8 @@ import csv
 import json
 from UR_Robot import UR_Robot
 from real.camera_adapters import discover_cameras, make_camera
+from real.data_paths import resolve_data_root
+from real.guarded_teach import GuardedTeach
 import sys
 import select
 import termios
@@ -31,7 +35,7 @@ import tty
 import cv2
 from PIL import Image
 
-class TeleopAndRecordNode(Node):
+class TeleopAndRecordNode(GuardedTeach, Node):
     """Single node handling teleoperation and data recording"""
 
     def __init__(self, num_cameras=2, save_path=None, control_mode='movej',
@@ -42,8 +46,19 @@ class TeleopAndRecordNode(Node):
                  gripper_backend='native', gripper_serial_port=None,
                  gripper_slave_id=9, gripper_baudrate=115200,
                  gripper_open_position=0, gripper_closed_position=255,
-                 activate_gripper=False, gripper_speed=30, gripper_force=20):
+                 activate_gripper=False, gripper_speed=30, gripper_force=20, guarded_teach=False,
+                 no_recording=False, touch_scale=1., gripper_enabled=True, touch_input_limit='pause',
+                 teach_joint_range=None):
         super().__init__('teleop_and_record_node')
+        self.guarded_teach = guarded_teach
+        self.recording_enabled = not no_recording
+        self.teach_touch_scale = touch_scale
+        self.teach_input_limit = touch_input_limit
+        self.teach_joint_range = (None if touch_input_limit == 'none' else
+                                  [.15]*6 if teach_joint_range is None else list(teach_joint_range))
+        self.gripper_enabled = gripper_enabled
+        self.teach_lock = threading.RLock()
+        self.teach_guard = self.teach_feedback = None
 
         self.camera_specs = (
             camera_specs if camera_specs is not None
@@ -64,7 +79,7 @@ class TeleopAndRecordNode(Node):
         self.camera_preview_active = False
         self.camera_preview_timer = None
         self.preview_window_name = 'Teleop Camera Preview (Esc to close)'
-        self.save_path = save_path
+        self.save_path = str(resolve_data_root(save_path))
         self.control_mode = control_mode
         self.control_rate = control_rate
         self.command_period = 1.0 / control_rate
@@ -103,7 +118,7 @@ class TeleopAndRecordNode(Node):
             JointState,
             '/phantom/phantom/joint_states',
             self.phantom_callback,
-            2
+            qos_profile_sensor_data
         )
 
         self.button_sub = self.create_subscription(
@@ -114,8 +129,8 @@ class TeleopAndRecordNode(Node):
         )
 
         # State variables
-        self.is_recording = True
-        self.is_teleop_active = True
+        self.is_recording = not self.guarded_teach
+        self.is_teleop_active = not self.guarded_teach
         self.latest_joints = None
         self.latest_action = None
         self.frame_count = 0
@@ -127,6 +142,17 @@ class TeleopAndRecordNode(Node):
         self.last_gripper_step_time = 0.0
         self.gripper_step_interval = 0.12
         self.gripper_step_size = 8
+
+        if self.guarded_teach:
+            self.teach_actual_sub = self.create_subscription(
+                JointState, '/ur3/actual_joint_states', self.teach_actual, qos_profile_sensor_data)
+            self.create_timer(.05, self.teach_watchdog)
+            if self.gripper_enabled and gripper_backend == 'usb_modbus':
+                self.gripper_feedback_type = String
+                self.gripper_feedback_pub = self.create_publisher(String, '/ur3/gripper_feedback', 1)
+                self.create_timer(.1, self.teach_gripper_poll)
+            readiness = 'robot and gripper' if self.gripper_enabled else 'robot (no gripper installed)'
+            self.teach_status('PAUSED', f'operator must initialize {readiness} and press r; no automatic motion')
 
         # Save queue and thread for non-blocking saves
         self.save_queue = queue.Queue()
@@ -160,25 +186,25 @@ class TeleopAndRecordNode(Node):
 
         self.get_logger().info('=' * 60)
         self.get_logger().info('Unified Teleoperation and Recording Node Started')
-        self.get_logger().info(f'Cameras: {self.num_cameras} | Recording: ON | Teleoperation: ON')
+        self.get_logger().info(f'Cameras: {self.num_cameras} | Recording: {self.is_recording} | Teleoperation: {self.is_teleop_active}')
         self.get_logger().info(f'Robot control: {self.control_mode} at {self.control_rate:.1f} Hz')
-        self.get_logger().info(f'Gripper control: {self.gripper_control_mode}')
+        self.get_logger().info(f'Gripper control: {self.gripper_control_mode}' if self.gripper_enabled else 'Gripper disabled: arm-only operation')
         self.get_logger().info(f'Camera preview: {self.camera_preview_active}')
         self.get_logger().info(f'Data directory: {self.root_data_dir}')
         self.get_logger().info('-' * 60)
         self.get_logger().info('Keyboard Controls:')
-        self.get_logger().info('  s: Stop recording & return to home position')
-        self.get_logger().info('  f: Forget episode (discard data) & return home')
+        self.get_logger().info('  GUARDED: r/n=start following, s/f/q=pause, Ctrl+C=exit' if self.guarded_teach else '  s: Stop recording & return to home position')
+        self.get_logger().info('  f: Pause only; preserve data' if self.guarded_teach else '  f: Forget episode (discard data) & return home')
         self.get_logger().info('  n: Start new episode (creates new folder)')
-        self.get_logger().info('  r: Resume recording in current episode')
-        self.get_logger().info('  q: Quit program')
+        self.get_logger().info('  r: Start following from current neutral' if self.guarded_teach else '  r: Resume recording in current episode')
+        self.get_logger().info('  q: Pause; Ctrl+C: Exit program' if self.guarded_teach else '  q: Quit program')
         if save_commands:
             self.setup_command_logging()
         self.get_logger().info('=' * 60)
 
     def setup_command_logging(self):
         """Create one command log per run; joint values in URScript are radians."""
-        directory = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'cmds')
+        directory = os.path.join(self.save_path, 'cmds')
         os.makedirs(directory, exist_ok=True)
         path = os.path.join(directory, datetime.now().strftime('%Y-%m-%d_%H-%M-%S_%f') + '.csv')
         self.command_log_file = open(path, 'x', newline='', buffering=1)
@@ -188,7 +214,7 @@ class TeleopAndRecordNode(Node):
 
     def setup_robot(self):
         """Initialize UR robot connection and move to home position"""
-        tcp_host_ip = '192.168.1.120'
+        tcp_host_ip = os.environ.get('UR3_ROBOT_IP', '192.168.1.120')
         tcp_port = 30003
         ws = np.asarray([[0.2, 0.4], [0.3, 0.45], [0.1, 0.15]])
 
@@ -196,9 +222,15 @@ class TeleopAndRecordNode(Node):
             f'Connecting to robot at {tcp_host_ip} (commands: 30002, state: 30003)...')
         try:
             self.robot = UR_Robot(tcp_host_ip, tcp_port, ws,
-                                  is_use_robotiq85=True, is_use_camera=False,
-                                  **self.gripper_options)
+                                  is_use_robotiq85=self.gripper_enabled, is_use_camera=False,
+                                  allow_inactive_gripper=self.guarded_teach, **self.gripper_options)
             self.get_logger().info('✓ Robot connected successfully')
+            if self.guarded_teach:
+                self.get_logger().warning('Guarded teaching: connected only; no Home, gripper activation or opening')
+                # This mode consumes fresh mirror feedback, not the legacy state socket.
+                if getattr(self.robot, 'state_socket', None) is not None:
+                    self.robot.state_socket.close()
+                return
 
             # Move to home position on startup
             self.get_logger().info('Moving robot to home position...')
@@ -301,16 +333,26 @@ class TeleopAndRecordNode(Node):
         """Setup data directories"""
         now = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
-        # Use custom save path if provided, otherwise use default
-        if self.save_path:
-            self.root_data_dir = os.path.join(self.save_path, now)
-        else:
-            self.root_data_dir = f"~/Documents/synthesize_dataset/{now}"
+        # Use the same resolved root as the launchers, CLI help and command log.
+        self.root_data_dir = os.path.join(self.save_path, now)
 
         os.makedirs(self.root_data_dir, exist_ok=True)
 
         self.current_iteration = 0
         self.create_iteration_directories()
+        metadata = dict(
+            guarded_teach=self.guarded_teach, recording_enabled=self.recording_enabled,
+            control_mode=self.control_mode, control_rate_hz=self.control_rate,
+            touch_scale=self.teach_touch_scale, joint_range_rad=self.teach_joint_range,
+            touch_input_limit=self.teach_input_limit,
+            joint_mapping=('continuous relative joints' if self.teach_input_limit == 'none'
+                           else 'wrapped relative joints'),
+            gripper_present=self.gripper_enabled, gripper=dict(self.gripper_options,
+                speed=self.gripper_speed, force=self.gripper_force,
+                position_units='raw_encoder_0_255'),
+            usb_poll_interval_s=.1, ros_domain_id=os.environ.get('ROS_DOMAIN_ID'))
+        with open(os.path.join(self.root_data_dir, 'session_config.json'), 'x') as stream:
+            json.dump(metadata, stream, indent=2)
 
     def create_iteration_directories(self):
         """Create directories for current iteration"""
@@ -337,8 +379,15 @@ class TeleopAndRecordNode(Node):
         if self.keyboard_thread is None:
             self.get_logger().info('=' * 60)
             self.get_logger().info('KEYBOARD MONITOR ACTIVATED')
-            self.get_logger().info('Press keys to control recording:')
-            self.get_logger().info('  s = Stop  |  f = Forget  |  n = New  |  r = Resume  |  q = Quit')
+            if self.guarded_teach:
+                self.get_logger().info('Click this terminal, then press one key (no Enter):')
+                self.get_logger().info('  r = Start following | s/f/q = Pause | n = New trial | Ctrl+C = Exit')
+                self.get_logger().info(f'Dataset recording: {self.recording_enabled}; Touch scale: {self.teach_touch_scale:g}')
+                self.get_logger().info('Relative joint range: disabled; continuous joint mapping' if self.teach_joint_range is None else
+                                       f'Robot joint ranges (+/- deg): {[round(float(np.rad2deg(v)), 2) for v in self.teach_joint_range]}')
+            else:
+                self.get_logger().info('Press keys to control recording:')
+                self.get_logger().info('  s = Stop  |  f = Forget  |  n = New  |  r = Resume  |  q = Quit')
             self.get_logger().info('=' * 60)
 
             self.keyboard_thread = threading.Thread(target=self.keyboard_monitor, daemon=True)
@@ -351,13 +400,24 @@ class TeleopAndRecordNode(Node):
             self.old_settings = termios.tcgetattr(sys.stdin)
             self.get_logger().info('Saved original terminal settings')
 
+            # Discard input queued before the monitor is ready.
+            termios.tcflush(sys.stdin, termios.TCIFLUSH)
             # Set terminal to raw mode for immediate key reading
             tty.setraw(sys.stdin.fileno())
+            # Keep immediate key input while preserving readable log newlines.
+            terminal_attributes = termios.tcgetattr(sys.stdin)
+            terminal_attributes[1] |= termios.OPOST | termios.ONLCR
+            termios.tcsetattr(sys.stdin, termios.TCSANOW, terminal_attributes)
 
             while self.keyboard_thread_running:
                 # Check if there's input available
                 if select.select([sys.stdin], [], [], 0.1)[0]:
                     key = sys.stdin.read(1).lower()
+                    if self.guarded_teach:
+                        self.teach_key(key)
+                        if not self.keyboard_thread_running:
+                            break
+                        continue
 
                     if key == 's':
                         # Stop both recording and teleoperation
@@ -492,6 +552,8 @@ class TeleopAndRecordNode(Node):
                     self.get_logger().error(f'Failed to restore terminal in keyboard_monitor: {e}')
 
     def phantom_callback(self, msg):
+        if self.guarded_teach:
+            return self.teach_phantom(msg)
 
         now = time.time()
         if hasattr(self, '_last_cb_time') and now - self._last_cb_time < self.command_period:
@@ -729,6 +791,12 @@ class TeleopAndRecordNode(Node):
                 iter_dir = os.path.join(self.root_data_dir, str(data['iteration']))
                 frame = data['frame']
 
+                if 'teach_metadata' in data:
+                    sync_dir = os.path.join(iter_dir, 'sync')
+                    os.makedirs(sync_dir, exist_ok=True)
+                    with open(os.path.join(sync_dir, f'{frame}.json'), 'w') as stream:
+                        json.dump(data['teach_metadata'], stream)
+
                 # Save joint states
                 if data.get('joints') is not None:
                     joint_file = os.path.join(iter_dir, 'joint_states', f'{frame}.npy')
@@ -792,7 +860,20 @@ class TeleopAndRecordNode(Node):
                 self.get_logger().error(f'Save worker error: {e}')
 
     def button_callback(self, msg):
+        if self.guarded_teach:
+            with self.teach_lock:
+                if self.is_teleop_active:
+                    try:
+                        self._button_callback_impl(msg)
+                    except Exception as exc:
+                        self.teach_pause(f'Gripper button command failed: {exc}')
+            return
+        self._button_callback_impl(msg)
+
+    def _button_callback_impl(self, msg):
         """Handle button presses for gripper and recording control"""
+        if self.guarded_teach and not self.is_teleop_active:
+            return
         if len(msg.buttons) < 2:
             return
 
@@ -806,7 +887,7 @@ class TeleopAndRecordNode(Node):
         self.white_button_held = white_button
 
         # Both buttons: Toggle recording
-        if both_buttons and not self.both_buttons_prev:
+        if both_buttons and not self.both_buttons_prev and self.recording_enabled:
             self.is_recording = not self.is_recording
             state = "ON" if self.is_recording else "OFF"
             self.get_logger().info(f'Recording: {state}')
@@ -823,6 +904,16 @@ class TeleopAndRecordNode(Node):
 
     def gripper_hold_timer_callback(self):
         """Continuously move the gripper while one haptic button is held."""
+        if self.gripper_control_mode != 'continuous':
+            return
+        if self.guarded_teach:
+            with self.teach_lock:
+                if self.is_teleop_active:
+                    try:
+                        self.step_gripper_from_buttons(force_step=False)
+                    except Exception as exc:
+                        self.teach_pause(f'Gripper hold command failed: {exc}')
+            return
         if self.gripper_control_mode == 'continuous':
             self.step_gripper_from_buttons(force_step=False)
 
@@ -857,6 +948,8 @@ class TeleopAndRecordNode(Node):
 
     def destroy_node(self):
         """Cleanup on shutdown"""
+        if self.guarded_teach:
+            self.teach_pause('process exiting')
         self.get_logger().info('Starting node cleanup...')
         self.close_camera_preview()
         if self.command_log_file is not None:
@@ -889,7 +982,7 @@ class TeleopAndRecordNode(Node):
         if hasattr(self, 'robot'):
             try:
                 try:
-                    if self.gripper_options['gripper_backend'] == 'usb_modbus':
+                    if self.gripper_enabled and self.gripper_options['gripper_backend'] == 'usb_modbus':
                         self.robot.gripper.stop()
                 finally:
                     self.robot.disconnect()
@@ -959,7 +1052,7 @@ def main(args=None):
     parser.add_argument('--activate-gripper', action='store_true',
                         help='Explicitly activate an inactive gripper; may move the fingers')
     parser.add_argument('--save-path', type=str, default=None,
-                        help='Custom save path for data (default: /mnt/home/Documents/synthesize_dataset/)')
+                        help=f'Custom data root (default: {resolve_data_root()})')
     parser.add_argument('--control-mode', choices=['movej', 'servoj'], default='movej',
                         help='Robot command used for live teleoperation (default: movej)')
     parser.add_argument('--control-rate', type=float, default=10.0,
@@ -970,9 +1063,41 @@ def main(args=None):
                         help='UR servoj gain parameter (default: 150)')
     parser.add_argument('--command-smoothing', type=float, default=0.25,
                         help='Joint command smoothing alpha from 0-1; lower is smoother (default: 0.25)')
+    parser.add_argument('--guarded-teach', action='store_true',
+                        help='Operator-started neutral teaching; no automatic Home/open; bounded first trial')
+    parser.add_argument('--no-gripper', action='store_true',
+                        help='Control the arm without connecting to a physical gripper')
+    parser.add_argument('--no-recording', action='store_true',
+                        help='Guarded control only: disable dataset recording and button recording toggle')
+    parser.add_argument('--touch-scale', type=float, default=1.,
+                        help='Guarded relative joint gain in (0,1]; 1 gives one-to-one joint displacement')
+    parser.add_argument('--touch-input-limit', choices=['pause', 'clamp', 'none'], default='pause',
+                        help='Relative joint range policy: pause, clamp, or none (continuous joints without a relative range)')
+    parser.add_argument('--teach-joint-range-deg', type=float, nargs='+', default=None,
+                        help='Relative robot range: one angle for all joints, or six angles in UR joint order; default 8.59 deg')
     parser.add_argument('--save-commands', action='store_true',
-                        help='Save sent teleoperation commands to data/cmds/<timestamp>.csv (default: off)')
+                        help='Save sent commands to <save-path>/cmds/<timestamp>.csv (default: off)')
     parsed_args = parser.parse_args()
+    joint_range = None if parsed_args.touch_input_limit == 'none' else [.15]*6
+    if parsed_args.teach_joint_range_deg is not None:
+        if parsed_args.touch_input_limit == 'none':
+            parser.error('--teach-joint-range-deg cannot be combined with --touch-input-limit none')
+        angles = parsed_args.teach_joint_range_deg
+        if len(angles) not in (1, 6) or not all(0 < value <= 180 for value in angles):
+            parser.error('--teach-joint-range-deg needs one or six finite angles in (0,180]')
+        joint_range = [float(np.deg2rad(value)) for value in (angles*6 if len(angles) == 1 else angles)]
+        if not parsed_args.guarded_teach:
+            parser.error('--teach-joint-range-deg requires --guarded-teach')
+    if parsed_args.no_gripper and parsed_args.activate_gripper:
+        parser.error('--no-gripper cannot be combined with --activate-gripper')
+    if not 0 < parsed_args.touch_scale <= 1:
+        parser.error('--touch-scale must be finite and in (0,1]')
+    if not parsed_args.guarded_teach and (parsed_args.no_recording or parsed_args.touch_scale != 1 or parsed_args.touch_input_limit != 'pause'):
+        parser.error('--no-recording/--touch-scale/--touch-input-limit require --guarded-teach')
+    if parsed_args.guarded_teach and (parsed_args.control_mode != 'servoj' or parsed_args.control_rate != 10):
+        parser.error('--guarded-teach requires --control-mode servoj --control-rate 10')
+    if parsed_args.guarded_teach and parsed_args.activate_gripper:
+        parser.error('Guarded teaching does not activate the gripper; inspect and activate it separately')
     if parsed_args.control_rate <= 0:
         parser.error('--control-rate must be greater than 0')
     if not 0.0 < parsed_args.command_smoothing <= 1.0:
@@ -1009,7 +1134,13 @@ def main(args=None):
         gripper_closed_position=parsed_args.gripper_closed_position,
         activate_gripper=parsed_args.activate_gripper,
         gripper_speed=parsed_args.gripper_speed,
-        gripper_force=parsed_args.gripper_force
+        gripper_force=parsed_args.gripper_force,
+        guarded_teach=parsed_args.guarded_teach,
+        no_recording=parsed_args.no_recording,
+        touch_scale=parsed_args.touch_scale,
+        gripper_enabled=not parsed_args.no_gripper,
+        touch_input_limit=parsed_args.touch_input_limit,
+        teach_joint_range=joint_range
     )
 
     print("\n" + "="*60)
@@ -1027,38 +1158,39 @@ def main(args=None):
     print(f"  • Cameras: {', '.join(camera_labels) if camera_labels else 'none'}")
     print(f"  • Save depth: {parsed_args.save_depth}")
     print(f"  • Camera preview: {parsed_args.camera_preview}")
-    print(f"  • Robot: UR3 at 192.168.1.120")
+    print(f"  • Robot: UR3 at {node.robot.tcp_host_ip}")
     print(f"  • Control mode: {parsed_args.control_mode} at {parsed_args.control_rate:.1f} Hz")
-    print(f"  • Gripper control: {parsed_args.gripper_control_mode}")
-    print(f"  Gripper backend: {parsed_args.gripper_backend}")
+    print(f"  • Gripper: {'Disabled (arm only)' if parsed_args.no_gripper else parsed_args.gripper_backend}")
     print(f"  • Command smoothing: {parsed_args.command_smoothing}")
     if parsed_args.control_mode == 'servoj':
         print(f"  • servoj: lookahead={parsed_args.servoj_lookahead}, gain={parsed_args.servoj_gain}")
-    print(f"  • Data saving: Enabled")
-    if parsed_args.save_path:
-        print(f"  • Save path: {parsed_args.save_path}")
-    else:
-        print(f"  • Save path: /mnt/home/Documents/synthesize_dataset/ (default)")
+    print(f"  • Dataset recording: {'Disabled' if parsed_args.no_recording else 'Enabled'}")
+    print(f"  • Save path: {node.save_path}")
     print("\nArchitecture:")
     print("  • Single node for all operations")
     print("  • Configurable movej/servoj live teleoperation")
     print("  • Non-blocking saves via queue")
     print("  • Synchronized data collection")
     print("\nKeyboard Controls:")
-    print("  • s: Stop recording & teleoperation, return to home")
-    print("  • f: Forget episode (discard data) & return home")
+    if parsed_args.guarded_teach:
+        print("  GUARDED: r=start, n=new+start, s/f/q=pause, Ctrl+C=exit; no automatic Home/deletion")
+    else:
+        print("  • s: Stop recording & teleoperation, return to home")
+        print("  • f: Forget episode (discard data) & return home")
     print("  • n: Start new episode (creates new folder)")
-    print("  • r: Resume recording in current episode")
-    print("  • q: Quit program")
+    print("  • r: Start following from current neutral" if parsed_args.guarded_teach else "  • r: Resume recording in current episode")
+    print("  • q: Pause; Ctrl+C: Exit program" if parsed_args.guarded_teach else "  • q: Quit program")
     print("\nHaptic Controls:")
     print("  • Move device: Control robot")
-    if parsed_args.gripper_control_mode == 'continuous':
+    if parsed_args.no_gripper:
+        print("  • Gripper buttons disabled: physical gripper removed")
+    elif parsed_args.gripper_control_mode == 'continuous':
         print("  • Hold grey button: Close gripper continuously")
         print("  • Hold white button: Open gripper continuously")
     else:
         print("  • Press grey button: Close gripper fully")
         print("  • Press white button: Open gripper fully")
-    print("  • Both buttons: Toggle recording")
+    print("  • Both buttons: Toggle recording" if not parsed_args.no_recording else "  • Recording disabled for this control test")
     print("="*60 + "\n")
 
     try:
@@ -1067,7 +1199,8 @@ def main(args=None):
         print("\nShutting down...")
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 if __name__ == '__main__':
     main()

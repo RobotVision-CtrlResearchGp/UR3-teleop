@@ -326,7 +326,8 @@ def discover_cameras(camera_type):
     if camera_type == "orbbec":
         from pyorbbecsdk import Context
 
-        device_list = Context().query_devices()
+        context = Context()
+        device_list = context.query_devices()
         return [
             {
                 "serial": device_list.get_device_serial_number_by_index(index),
