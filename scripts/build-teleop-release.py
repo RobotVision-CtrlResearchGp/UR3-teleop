@@ -32,8 +32,11 @@ def build(destination: Path, include_site_config: bool=False) -> dict:
         "scripts/configure-desktop-teleop.py","scripts/teleop-launch-defaults.py",
         "config/ur3-local-camera.svg"]
     files=[ROOT/name for name in fixed]
-    for pattern in ("teleop_v2/*.py","teleop_v2/assets/*","tests_v2/*.py"):
+    for pattern in ("teleop_v2/*.py","teleop_v2/assets/*"):
         files.extend(p for p in ROOT.glob(pattern) if p.is_file())
+    # Collector-dependent tests stay repo-only; the 30Hz collection chain is not packaged.
+    collector_tests={"test_60hz_launcher.py","test_camera_collection_split.py","test_camera_episode_review.py"}
+    files.extend(p for p in ROOT.glob("tests_v2/*.py") if p.is_file() and p.name not in collector_tests)
     if include_site_config:
         files.append(ROOT/"config/teleop_v2_calibration.json")
         files.extend(ROOT/name for name in ("config/desktop-cameras.env","config/jj-ur3.env") if (ROOT/name).is_file())
