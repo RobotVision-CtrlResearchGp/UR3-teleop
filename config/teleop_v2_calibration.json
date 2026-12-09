@@ -1,7 +1,7 @@
 {
   "controller_model": "UR3_CB3",
   "polyscope_version_prefix": "3.15.",
-  "urdf_path": "/home/jj/projects/UR3-teleop/config/ur3_cb3_calibrated.urdf",
+  "urdf_path": "ur3_cb3_calibrated.urdf",
   "urdf_sha256": "7e1290429cb8b4efbd7038423953e93a31e1d6519215944e464966ca0a013298",
   "kinematics_is_nominal": false,
   "kinematics_calibration_source": "cb3_30002_kinematics_info_status_2_verified_1pt_max_0.0000mm",
